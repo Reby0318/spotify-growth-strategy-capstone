@@ -1,0 +1,21 @@
+option,year,d_revenue,d_operating_income
+A. Price-led,2027,1136.4551,382.7593
+A. Price-led,2028,1246.4365,421.2528
+A. Price-led,2029,2262.9608,777.0363
+A. Price-led,2030,2453.0633,843.5721
+A. Price-led,2031,2646.5172,911.281
+B. Superfan add-on,2027,271.578,-60.9099
+B. Superfan add-on,2028,991.4901,325.9254
+B. Superfan add-on,2029,1801.9866,684.4182
+B. Superfan add-on,2030,2540.1208,1012.9433
+B. Superfan add-on,2031,3033.8311,1235.0341
+C. Ad-led,2027,115.44,-115.368
+C. Ad-led,2028,247.3187,-75.8044
+C. Ad-led,2029,397.504,-30.7488
+C. Ad-led,2030,568.0627,20.4188
+C. Ad-led,2031,761.2808,78.3842
+D. Platform verticals,2027,250.0,-95.0
+D. Platform verticals,2028,350.0,-45.0
+D. Platform verticals,2029,490.0,25.0
+D. Platform verticals,2030,686.0,123.0
+D. Platform verticals,2031,960.4,260.2
