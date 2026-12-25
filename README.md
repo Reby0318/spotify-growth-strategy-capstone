@@ -13,6 +13,8 @@ MBA integrative capstone by **Ting-Yun (Rebecca) Wu**, University of the Cumberl
 | C. Ad-led | −€0.10B | −€0.17B | 2.40 |
 | D. Platform verticals | €0.12B | €0.08B | 3.05 |
 
+**How close is it?** On money alone, options A and B nearly tie: the add-on beats price rises in only about 51% of simulations. The add-on leads on the decision score because of my judgment-based scores for listener trust, artist relationships, fit and risk. That lead doesn't depend on the exact weights: the add-on ranks first in about 97% of 20,000 random weightings (`analysis/weights_check.py`).
+
 - Report: [`report/Spotify_Growth_Strategy_Capstone.pdf`](report/Spotify_Growth_Strategy_Capstone.pdf) (also `.docx` and `.md`)
 - Model: `analysis/model.py` (forecast, NPV, 10,000-run Monte Carlo, CVP, CLV, DCF); data sourced in `analysis/data.py`
 - Charts: `figures/` (26 figures, rebuilt by `analysis/charts.py`)

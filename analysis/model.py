@@ -42,7 +42,7 @@ ASSUMPTIONS = {
     "A_elasticity": [-0.25, -0.50],            # second hike meets 'fairness fatigue'
     "A_variable_cost": 0.65,                   # royalties scale with revenue
     "A_fixed": 15,
-    # Option B - superfan add-on ("Spotify Backstage")
+    # Option B - superfan add-on ("Spotify Encore")
     "B_price_eur": 4.99,                       # US $5.99; lower in other markets
     "B_eligible_share": [0.35, 0.60, 0.75, 0.85, 0.90],
     "B_attach_rate": [0.04, 0.08, 0.11, 0.13, 0.14],
