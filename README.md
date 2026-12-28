@@ -1,5 +1,7 @@
 # Turning Listeners into Profit: Spotify Growth Strategy Capstone
 
+**Live:** [interactive summary on my portfolio](https://reby0318.github.io/#capstone) · **[Read the full report (PDF)](report/Spotify_Growth_Strategy_Capstone.pdf)**
+
 MBA integrative capstone by **Ting-Yun (Rebecca) Wu**, University of the Cumberlands (October 2026).
 
 **Question:** Which growth lever should Spotify lead with in 2027–2031 to grow profit without eroding listener trust or artist relationships?
