@@ -73,7 +73,7 @@ The first half of 2026 confirms that the turnaround is holding. Revenue was €9
 
 *Source: Spotify Technology S.A. (2026b).*
 
-The pattern in Table 4.3 is operating leverage at work: revenue grew 14%, gross profit 21%, and operating income 61%. It is impressive, but it also shows how much of the profit growth depends on the top line continuing to grow faster than costs.
+The pattern in Table 4.3 shows costs growing more slowly than revenue: revenue grew 14%, gross profit 21%, and operating income 61%. It is impressive, but it also shows how much of the profit growth depends on the top line continuing to grow faster than costs.
 
 ## Cash generation
 
@@ -81,32 +81,29 @@ Free cash flow reached €2.87 billion in 2025, a 16.7% margin (Figure 4.6). Spo
 
 ![Figure 4.6. Free cash flow, 2016–2025](../figures/fig06_free_cash_flow.png)
 
-## Cost-volume-profit: how much room for error?
+## Cost structure: where each euro goes
 
-In my Managerial Accounting coursework I used cost-volume-profit (CVP) analysis to ask whether Spotify's first profitable year, 2024, was sustainable. Updating that analysis for 2025 shows how much the business has strengthened. As before, cost of revenue (mostly royalties, which are a percentage of revenue) is treated as variable, and operating expenses are treated as fixed. This is a simplification, since some marketing varies with sales, but it captures the structure of the business (Brewer et al., 2025).
+In my Managerial Accounting coursework I asked whether Spotify's first profitable year, 2024, was sustainable. A simple way to answer is to show each cost as cents of every euro of revenue and compare the two profitable years (Table 4.4).
 
-*Table 4.4. CVP comparison, 2024 and 2025 (€ millions)*
+*Table 4.4. Cents of each euro of revenue, 2024 and 2025*
 
 | Measure | 2024 | 2025 | Change |
 |---|---|---|---|
-| Revenue | 15,673 | 17,186 | +9.7% |
-| Variable costs (cost of revenue) | 10,949 | 11,690 | +6.8% |
-| Contribution margin | 4,724 | 5,496 | +16.3% |
-| Contribution margin ratio | 30.1% | 32.0% | +1.8 pts |
-| Fixed costs (operating expenses) | 3,359 | 3,298 | −1.8% |
-| Operating income | 1,365 | 2,198 | +61.0% |
-| Break-even revenue | 11,144 | 10,313 | −7.5% |
-| Margin of safety | 28.9% | 40.0% | +11.1 pts |
-| Degree of operating leverage | 3.46 | 2.50 | −0.96 |
+| Revenue (€ millions) | 15,673 | 17,186 | +9.7% |
+| Cost of revenue (mostly royalties) | 69.9¢ | 68.0¢ | −1.9¢ |
+| Research and development | 9.5¢ | 8.1¢ | −1.4¢ |
+| Sales and marketing | 8.9¢ | 8.3¢ | −0.6¢ |
+| General and administrative | 3.1¢ | 2.8¢ | −0.3¢ |
+| **Operating profit** | **8.7¢** | **12.8¢** | **+4.1¢** |
 
 *Source: author's calculations from Spotify Form 20-F filings.*
 
-![Figure 4.7. Cost-volume-profit graph, 2025](../figures/fig10_cvp_2025.png)
+![Figure 4.7. Where each euro of revenue went, 2025](../figures/fig10_cost_split_2025.png)
 
-Two findings matter for strategy. First, the business is now far safer: revenue could fall 40% before Spotify returned to an operating loss, compared with 29% a year earlier. Spotify can afford to take a measured risk on a new product. Second, operating leverage has fallen from 3.46 to 2.50. Each 10% of revenue growth now adds about 25% to operating income rather than 35%. The easy gains from spreading fixed costs over more revenue are shrinking. **Future profit growth must come increasingly from a higher contribution margin, that is, from revenue that carries lower royalty costs or from customers who pay more for the same delivery cost.** That is the financial case for looking beyond the base subscription.
+Two findings matter for strategy. First, most of the jump in profit came from operating expenses: in euros they fell 1.8% while revenue rose 9.7%, so they dropped from 21.5 to 19.2 cents of each euro. That cannot repeat forever. Research and development has already fallen from 13.0 cents in 2023 to 8.1 cents. Second, royalties take about two-thirds of every euro and grow with revenue, so selling more of the same subscription barely changes the margin. **Future profit growth must come increasingly from revenue that keeps more than 32 cents of each euro after royalties, that is, from products where rights holders take a smaller share or customers pay more for the same delivery cost.** That is the financial case for looking beyond the base subscription. With €2.2 billion of operating profit in 2025, Spotify can also afford a new product's launch-year loss.
 
 ## Summary of the diagnosis
 
-Spotify's turnaround is real, cash-backed, and well cushioned. But it was built mostly on one-time cost discipline and on price increases in its richest markets. The next phase of margin growth must come from the contribution margin itself. The options in Chapter 7 are judged on exactly that: how much contribution they add, how durable it is, and what it costs in customer goodwill.
+Spotify's turnaround is real, cash-backed, and well cushioned. But it was built mostly on one-time cost discipline and on price increases in its richest markets. The next phase of margin growth must come from revenue that keeps more of each euro after royalties. The options in Chapter 7 are judged on exactly that: how much profit they add, how durable it is, and what it costs in customer goodwill.
 
 \newpage

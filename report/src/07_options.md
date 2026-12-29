@@ -16,7 +16,7 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 | ARPU drift | +3% a year | Inflation-level price increases and mix, already in the base |
 | Ad-supported revenue, 2026 | €1.85B, then +4% a year | Recent trend after reclassification |
 | Gross margin | 33.0% in 2026, +0.5 points a year | Continuation of recent improvement |
-| Operating expenses | 18.6% of revenue in 2026, −0.4 points a year | Continued operating leverage |
+| Operating expenses | 18.6% of revenue in 2026, −0.4 points a year | Operating costs keep growing more slowly than revenue |
 
 *Table 7.2. Base-case forecast (€ millions)*
 
@@ -38,16 +38,16 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 
 **Why it is attractive.** Price increases are the fastest and cheapest way to raise profit. They require no new product, no partner negotiation, and little investment. The evidence in Chapter 5 shows that past increases cost Spotify very few subscribers.
 
-**Why it is risky.** Each increase uses up some of the goodwill that keeps elasticity low. Spotify is already the most expensive major service in the US. Labels share automatically in the extra revenue through percentage royalties, so only about 35% of each additional euro reaches gross profit.
+**Why it is risky.** Each increase uses up some of the goodwill that keeps subscribers from leaving. Spotify already shares the highest price among major US services. Labels share automatically in the extra revenue through percentage royalties, so only about 35% of each additional euro reaches gross profit.
 
 *Table 7.3. Option A assumptions*
 
-| Assumption | Value | Range tested |
+| Assumption | Expected | Bad case to good case |
 |---|---|---|
 | Size of each extra increase | 8% | Fixed |
-| Elasticity, first increase (2027) | −0.25 | −0.10 to −0.60 |
-| Elasticity, second increase (2029) | −0.50 | −0.20 to −1.40 |
-| Variable cost on extra revenue (royalties) | 65% | 62% to 72% |
+| Subscribers who leave after the first increase (2027) | 2% | 4.8% to 0.8% |
+| Subscribers who leave after the second increase (2029) | 4% | 11.2% to 1.6% |
+| Share of extra revenue paid out (royalties) | 65% | 72% to 62% |
 | Extra annual cost (communications, support) | €15M | — |
 
 ## Option B: Superfan add-on ("Spotify Encore")
@@ -69,11 +69,13 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 | Assumption | 2027 | 2028 | 2029 | 2030 | 2031 | Basis |
 |---|---|---|---|---|---|---|
 | Share of subscribers in launch markets | 35% | 60% | 75% | 85% | 90% | Phased rollout (Chapter 10) |
-| Attach rate among eligible subscribers | 4% | 8% | 11% | 13% | 14% | Below Tencent SVIP (~16% after 3 years) and Goldman's 20% superfan share |
+| Attach rate among eligible subscribers | 4% | 8% | 11% | 13% | 14% | Below Tencent SVIP (~16% of paying users at end-2025) and Goldman's 20% superfan share |
 | Average add-on price | €4.99 / month | | | | | US $5.99; lower elsewhere |
 | Rights-holder share + delivery cost | 60% of add-on revenue | | | | | ~50% to rights holders, ~10% for perks and delivery |
 | Fixed cost | €180M | €110M | €110M | €110M | €110M | Build, marketing, partner operations |
 | Retention gain | Add-on users' annual churn falls by 11 points | | | | | Engaged users churn about half as often |
+
+The bad and good cases in Chapter 8 test adoption at 35% and 150% of this path, an average price of €3.99 and €5.99, a rights-holder and delivery share of 72% and 55%, and fixed costs 60% higher and 20% lower.
 
 ## Option C: Ad-led growth
 
@@ -85,11 +87,11 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 
 *Table 7.5. Option C assumptions*
 
-| Assumption | Value | Range tested |
+| Assumption | Expected | Bad case to good case |
 |---|---|---|
 | Extra ad-revenue growth per year | +6 points | 0 to +10 points |
-| Variable cost on extra ad revenue | 70% | 65% to 78% |
-| Annual investment | €150M | €120M to €200M |
+| Share of extra ad revenue paid out | 70% | 78% to 65% |
+| Annual investment | €150M | €200M to €120M |
 
 ## Option D: Platform verticals
 
@@ -101,12 +103,12 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 
 *Table 7.6. Option D assumptions*
 
-| Assumption | Value | Range tested |
+| Assumption | Expected | Bad case to good case |
 |---|---|---|
 | Incremental revenue in 2027 | €250M | €150M to €350M |
 | Annual revenue growth | 40% | 20% to 60% |
-| Variable cost (publisher and creator share) | 50% | 45% to 60% |
-| Annual fixed content and technology cost | €220M | €180M to €280M |
+| Share paid to publishers and creators | 50% | 60% to 45% |
+| Annual fixed content and technology cost | €220M | €280M to €180M |
 
 ## Options considered and rejected
 

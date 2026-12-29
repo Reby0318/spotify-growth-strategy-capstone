@@ -66,8 +66,8 @@ Each phase ends with a go/no-go review. A stage gate is valuable only if its cri
 |---|---|---|---|
 | G1: Licensing | End Q2 2027 | Agreements with at least two majors and Merlin covering ≥70% of US streams; rights-holder share ≤55% | Delay pilot; if still unsigned by Q4 2027, switch to price-led plan |
 | G2: Build complete | End Q2 2027 | Perk catalog live for ≥200 artists; bot-detection false-positive rate <1% | Delay pilot by one quarter |
-| G3: Pilot | End Q3 2027 | Attach rate ≥3% of eligible pilot users; add-on monthly churn ≤2%; no rise in base Premium churn | Redesign bundle and re-test; stop if attach rate <2% (break-even) |
-| G4: Phase 2 | End Q1 2028 | Phase 1 attach rate ≥5% after 6 months; contribution margin ≥35% | Hold at Phase 1 markets; fix before expanding |
+| G3: Pilot | End Q3 2027 | Attach rate ≥3% of eligible pilot users; add-on monthly churn ≤2%; no rise in base Premium churn | Redesign bundle and re-test; stop if attach rate <2% (the level at which the add-on stops making money) |
+| G4: Phase 2 | End Q1 2028 | Phase 1 attach rate ≥5% after 6 months; add-on keeps ≥35% of its revenue after rights holders and delivery | Hold at Phase 1 markets; fix before expanding |
 | G5: Global | End Q3 2028 | Phase 2 KPIs on plan; artist partner satisfaction ≥70% | Expand selectively |
 
 ## Roles and responsibilities (RACI)

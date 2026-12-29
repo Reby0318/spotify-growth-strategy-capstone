@@ -2,7 +2,7 @@
 
 ## Weighted decision matrix
 
-A weighted decision matrix makes trade-offs explicit. Each option is scored from 1 (poor) to 5 (strong) on the six criteria set in Chapter 1, and each score is multiplied by the criterion's weight. The financial score is calculated directly from the Monte Carlo mean NPV, scaled so that the best option scores 5 and the worst scores 1. The other scores are my judgments, explained below so that a reader can disagree with a specific score rather than with the whole result.
+A weighted decision matrix makes trade-offs explicit. Each option is scored from 1 (poor) to 5 (strong) on the six criteria set in Chapter 1, and each score is multiplied by the criterion's weight. The financial score is calculated directly from each option's expected five-year extra profit, scaled so that the best option scores 5 and the worst scores 1. The other scores are my judgments, explained below so that a reader can disagree with a specific score rather than with the whole result.
 
 ![Figure 9.1. Weighted decision matrix](../figures/fig20_decision_matrix.png)
 
@@ -10,15 +10,15 @@ A weighted decision matrix makes trade-offs explicit. Each option is scored from
 
 | Criterion | Weight | A. Price-led | B. Superfan add-on | C. Ad-led | D. Platform verticals |
 |---|---|---|---|---|---|
-| Financial value (risk-adjusted NPV) | 25% | 4.9 | 5.0 | 1.0 | 1.6 |
+| Financial value (expected five-year profit) | 25% | 5.0 | 4.8 | 1.0 | 1.5 |
 | Margin quality and durability | 15% | 2 | 4 | 3 | 4 |
 | Listener trust and price fairness | 15% | 1 | 4 | 4 | 4 |
 | Artist and rights-holder alignment | 15% | 3 | 5 | 2 | 3 |
 | Execution risk (5 = lowest risk) | 10% | 5 | 3 | 2 | 2 |
 | Competitive differentiation | 20% | 1 | 5 | 3 | 4 |
-| **Weighted score** | **100%** | **2.83** | **4.50** | **2.40** | **3.05** |
+| **Weighted score** | **100%** | **2.85** | **4.45** | **2.40** | **3.02** |
 
-**Margin quality.** Price-led profit is real but finite; it cannot be repeated indefinitely, and each round raises the risk of the next (2). The add-on creates a new, recurring revenue stream with a 40% contribution margin, higher than the 35% on base Premium revenue (4). Advertising has low margins (3). Non-music content carries lower royalties and could lift gross margin over time (4).
+**Margin quality.** Price-led profit is real but finite; it cannot be repeated indefinitely, and each round raises the risk of the next (2). The add-on creates a new, recurring revenue stream that keeps about 40 cents of each euro after rights holders and delivery, more than the 35 cents on base Premium revenue (4). Advertising has low margins (3). Non-music content carries lower royalties and could lift gross margin over time (4).
 
 **Listener trust.** Two extra increases on top of the base drift would take the US price toward $15, while competitors sit at $10.99. This directly attacks the perceived fairness that Li et al. (2025) identify as a key driver of satisfaction (1). The add-on is optional, so no one pays more unless they choose to; it scores 4 rather than 5 because a badly designed bundle could look like features taken away from regular Premium. C and D do not change what existing customers pay (4 each).
 
@@ -28,7 +28,9 @@ A weighted decision matrix makes trade-offs explicit. Each option is scored from
 
 **Differentiation.** Rivals can raise their prices too, or simply choose not to, which makes Spotify's increase a competitive opening for them (1). The add-on is built on fan-identification data that rivals cannot copy (5). Ad technology is a race against Google, Meta, and Amazon (3). Verticals widen the product but face strong specialists (4).
 
-**Robustness of the result.** The add-on remains the highest-scoring option under any reasonable reweighting. Even if financial value were weighted at 50% and all other criteria scaled down proportionally, B would score 4.67 and A 3.52. For A to win, a decision-maker would have to give listener trust, artist alignment, and differentiation almost no weight at all.
+**Robustness of the result.** I re-scored the options under three other sets of weights (Figure 9.2). With equal weights on all six criteria, B scores 4.30 and A 2.83. With money at 50% and every other criterion at 10%, B scores 4.50 and A 3.70. Only when money is the *only* criterion does A come first, 5.0 against 4.8. For A to win, a decision-maker would have to give listener trust, artist alignment, and differentiation no weight at all.
+
+![Figure 9.2. Weighted score under four sets of weights](../figures/fig18_weight_check.png)
 
 ## Game theory: how will rivals respond?
 
@@ -52,7 +54,7 @@ The add-on's biggest risk is licensing. Bargaining power comes from each side's 
 - **Spotify's alternative** is to keep selling Premium without an add-on, an acceptable but limited outcome.
 - **Labels' alternative** is to wait for Apple, YouTube, or their own direct-to-fan platforms to build a superfan product. But none of those has Spotify's reach, and labels have said publicly that they want streaming services to monetize superfans.
 
-Both sides gain from agreement, which means there is a deal to be made. The question is how to split the gains. My model assumes rights holders receive about 50% of add-on revenue, somewhat less than their roughly two-thirds share of Premium revenue, because some perks (Spotify's ticket allocation, fan recognition, software tools) are created by Spotify, not by the labels. The sensitivity analysis shows that even at a 60% rights-holder share (70% total variable cost including delivery), the add-on's NPV remains €1.27 billion. Spotify can afford to be generous: a share that makes labels enthusiastic partners is worth more than a few points of margin.
+Both sides gain from agreement, which means there is a deal to be made. The question is how to split the gains. My model assumes rights holders receive about 50% of add-on revenue, somewhat less than their roughly two-thirds share of Premium revenue, because some perks (Spotify's ticket allocation, fan recognition, software tools) are created by Spotify, not by the labels. The what-if analysis in Chapter 8 shows that even at a 60% rights-holder share (70% of add-on revenue paid out, including delivery), the add-on still adds €2.33 billion of operating profit over five years. Spotify can afford to be generous: a share that makes labels enthusiastic partners is worth more than a few points of margin.
 
 ## Is this fair price discrimination?
 
@@ -70,6 +72,6 @@ Supporting decisions:
 
 **Why not do A and B together?** Because they compete for the same customers. Superfans are among the most engaged Premium subscribers. Raising their base price to about $15 and then asking them to pay another $6 would put the combined price above $20 and invite exactly the backlash that would reduce adoption of the add-on. Sequencing matters: build the new value first and then reconsider price.
 
-**What would change this recommendation?** I would switch to a price-led plan if (a) licensing negotiations fail by the first stage gate in mid-2027, or (b) pilot attach rates come in below 2% of eligible subscribers, the break-even level. Both are tested before any large commitment, which is the purpose of the stage gates in the next chapter.
+**What would change this recommendation?** I would switch to a price-led plan if (a) licensing negotiations fail by the first stage gate in mid-2027, or (b) pilot attach rates come in below 2% of eligible subscribers, about the level at which the add-on stops making money over five years. Both are tested before any large commitment, which is the purpose of the stage gates in the next chapter.
 
 \newpage

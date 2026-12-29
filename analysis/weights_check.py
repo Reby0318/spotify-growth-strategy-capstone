@@ -1,27 +1,12 @@
 """Does the recommendation depend on how the six criteria are weighted?
 
-Reads the scores saved by model.py and re-ranks the options under 20,000
-random weightings. Run: python analysis/weights_check.py (standard library only)
+Re-scores the four options under four sets of weights (a weighted average,
+like SUMPRODUCT in Excel) and prints which option ranks first under each.
+Run: python analysis/weights_check.py (standard library only)
 """
-import json
-import os
-import random
+import model as M
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-RUNS = 20_000
-
-with open(os.path.join(HERE, "..", "data", "model_results.json"), encoding="utf-8") as f:
-    results = json.load(f)
-scores = {name: d["scores"] for name, d in results["decision"].items()}
-
-rng = random.Random(2026)
-wins = dict.fromkeys(scores, 0)
-for _ in range(RUNS):
-    # Exponential draws, scaled to sum to 1, make every mix of weights equally likely.
-    w = [rng.expovariate(1) for _ in range(6)]
-    total = {name: sum(a * b for a, b in zip(w, s)) for name, s in scores.items()}
-    wins[max(total, key=total.get)] += 1
-
-for name, n in wins.items():
-    print(f"Option {name} ranks first in {100 * n / RUNS:.1f}% of weightings")
-print(f"Add-on beats price rises in {results['p_b_beats_a']} of simulations (on money alone)")
+R = M.run()
+for name, w in R["weight_check"].items():
+    scores = ", ".join(f"{k} {v:.2f}" for k, v in w["totals"].items())
+    print(f"{name:32s} {scores}   ranks first: {M.OPTIONS[w['first']][0]}")

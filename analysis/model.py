@@ -1,15 +1,17 @@
-"""Decision model for the Spotify growth-strategy capstone.
+"""Decision model for the Spotify growth-strategy capstone (plain-arithmetic edition).
+
+Everything here is arithmetic you can redo in Excel: growth rates, sums,
+percentages and weighted averages. The same model is built with formulas in
+model/Spotify_options_model.xlsx.
 
 All judgment calls (assumptions) are collected in ASSUMPTIONS at the top so a
-reader can see, challenge, and change them. Sourced facts come from data.py.
+reader can see, challenge and change them. Sourced facts come from data.py.
 
 Run:  python analysis/model.py      -> prints results, writes data/*.csv
 """
 import csv
 import json
-import math
 import os
-import random
 
 import data as D
 
@@ -18,17 +20,15 @@ OUT = os.path.join(HERE, "..", "data")
 
 # ---------------------------------------------------------------------------
 # Assumptions (author's estimates; every one is listed in Appendix B)
+# Money is in € millions unless stated.
 # ---------------------------------------------------------------------------
 ASSUMPTIONS = {
-    "wacc": 0.095,             # cost of capital: rf 4.2% + beta 1.2 x ERP 4.5%, no meaningful debt
-    "tax_rate": 0.21,          # applied to incremental operating income
-    "eur_usd": 1.15,           # translation rate used only for the valuation cross-check
     "forecast_years": [2026, 2027, 2028, 2029, 2030, 2031],
     "option_years": [2027, 2028, 2029, 2030, 2031],
     # Base case (no new strategic lever)
     "subs_2026_ye": 313,                       # Q3 guide 305M + typical Q4 seasonality
     "subs_growth": [0.07, 0.06, 0.055, 0.05, 0.045],
-    "arpu_2026": 4.86,                         # H1 2026 run-rate (Q2: 4.89)
+    "arpu_2026": 4.86,                         # € per subscriber per month, H1 2026 run-rate
     "arpu_drift": 0.03,                        # price-and-mix drift already in the base
     "ad_rev_2026": 1850,
     "ad_rev_growth": 0.04,
@@ -37,35 +37,48 @@ ASSUMPTIONS = {
     "opex_pct_2026": 0.186,
     "opex_pct_step": -0.004,
     "premium_gross_margin": 0.349,             # Q2 2026 Premium gross margin
-    # Option A - price-led: two extra global increases beyond the base drift
-    "A_hike": 0.08, "A_hike_years": [2027, 2029],
-    "A_elasticity": [-0.25, -0.50],            # second hike meets 'fairness fatigue'
-    "A_variable_cost": 0.65,                   # royalties scale with revenue
-    "A_fixed": 15,
-    # Option B - superfan add-on ("Spotify Encore")
-    "B_price_eur": 4.99,                       # US $5.99; lower in other markets
-    "B_eligible_share": [0.35, 0.60, 0.75, 0.85, 0.90],
-    "B_attach_rate": [0.04, 0.08, 0.11, 0.13, 0.14],
-    "B_variable_cost": 0.60,                   # ~50% rights-holder share + ~10% delivery
-    "B_fixed": [180, 110, 110, 110, 110],
-    "B_churn_reduction": 0.11,                 # attached users' annual churn falls ~21% -> ~10%
-    # Option C - ad-led: rebuild ad yield
-    "C_extra_growth": 0.06,                    # ad revenue growth above base, per year
-    "C_variable_cost": 0.70,
-    "C_fixed": 150,
-    # Option D - platform-led: audiobooks / video / learning add-ons
-    "D_rev_2027": 250, "D_growth": 0.40,
-    "D_variable_cost": 0.50,
-    "D_fixed": 220,
-    # Monte Carlo
-    "mc_runs": 10000, "mc_seed": 2026,
 }
 A = ASSUMPTIONS
 
+# Each option's uncertain inputs, as (bad case, expected, good case).
+INPUTS = {
+    "A": {
+        "price_rise": (0.08, 0.08, 0.08),           # two extra 8% rises, in 2027 and 2029
+        "subs_lost_rise1": (0.048, 0.02, 0.008),    # share of subscribers who leave after the 1st rise
+        "subs_lost_rise2": (0.112, 0.04, 0.016),    # ... after the 2nd rise ("fairness fatigue")
+        "cost_share": (0.72, 0.65, 0.62),           # royalties and costs that grow with revenue
+        "fixed_cost": (15, 15, 15),                 # € millions a year
+    },
+    "B": {
+        "adoption_vs_plan": (0.35, 1.0, 1.5),       # 1.0 = the adoption path in ADOPTION below
+        "price": (3.99, 4.99, 5.99),                # € a month (US$5.99 in the expected case)
+        "cost_share": (0.72, 0.60, 0.55),           # ~50% rights holders + ~10% delivery
+        "fixed_cost_vs_plan": (1.6, 1.0, 0.8),      # 1.0 = FIXED_B below
+        "fewer_leave": (0.11, 0.11, 0.11),          # add-on users: ~21% leave a year -> ~10%
+    },
+    "C": {
+        "extra_ad_growth": (0.0, 0.06, 0.10),       # ad revenue growth above the base, per year
+        "cost_share": (0.78, 0.70, 0.65),
+        "fixed_cost": (200, 150, 120),
+    },
+    "D": {
+        "revenue_2027": (150, 250, 350),
+        "growth": (0.2, 0.4, 0.6),
+        "cost_share": (0.60, 0.50, 0.45),
+        "fixed_cost": (280, 220, 180),
+    },
+}
+ELIGIBLE_B = [0.35, 0.60, 0.75, 0.85, 0.90]      # share of subscribers in launched markets
+ADOPTION_B = [0.04, 0.08, 0.11, 0.13, 0.14]      # share of eligible subscribers who add it
+FIXED_B = [180, 110, 110, 110, 110]              # launch year costs more
+SCENARIOS = ("bad", "expected", "good")
 
-def disc(year, rate=None):
-    rate = A["wacc"] if rate is None else rate
-    return 1 / (1 + rate) ** (year - 2026)
+
+def inputs(option, case="expected", **override):
+    i = SCENARIOS.index(case)
+    p = {k: v[i] for k, v in INPUTS[option].items()}
+    p.update(override)
+    return p
 
 
 # ---------------------------------------------------------------------------
@@ -98,24 +111,33 @@ def history():
     return rows
 
 
-def cvp(year):
+def cost_split(year):
+    """Where each euro of revenue went in a year (shares of revenue)."""
     rev = D.REVENUE[year]
-    var = D.COST_OF_REVENUE[year]
-    fixed = D.RND[year] + D.SALES_MARKETING[year] + D.GNA[year]
-    cm = rev - var
-    cmr = cm / rev
-    be = fixed / cmr
-    oi = cm - fixed
-    return dict(year=year, revenue=rev, variable=var, fixed=fixed, contribution=cm,
-                cm_ratio=cmr * 100, breakeven=be, margin_of_safety=rev - be,
-                mos_pct=(rev - be) / rev * 100, operating_income=oi, dol=cm / oi)
+    return dict(year=year, revenue=rev,
+                cost_of_revenue_pct=D.COST_OF_REVENUE[year] / rev * 100,
+                rnd_pct=D.RND[year] / rev * 100,
+                sales_marketing_pct=D.SALES_MARKETING[year] / rev * 100,
+                gna_pct=D.GNA[year] / rev * 100,
+                operating_income_pct=D.OPERATING_INCOME[year] / rev * 100)
 
 
-def clv(arpu_month, margin, monthly_churn, rate=None):
-    rate = A["wacc"] if rate is None else rate
-    r = (1 - monthly_churn) ** 12
-    m = arpu_month * 12 * margin
-    return dict(annual_margin=m, retention=r, multiplier=r / (1 + rate - r), clv=m * r / (1 + rate - r))
+def subscriber_value(years=3):
+    """Gross profit a subscriber brings each year, and over three years once
+    cancellations are counted. Plain multiplication, no discounting."""
+    arpu = D.PREMIUM_ARPU_REPORTED_2025
+    gm = A["premium_gross_margin"]
+    price, cost = inputs("B")["price"], inputs("B")["cost_share"]
+    out = {}
+    for name, yearly, monthly_leave in [
+            ("standard", arpu * 12 * gm, 0.02),
+            ("with_addon", arpu * 12 * gm + price * 12 * (1 - cost), 0.01)]:
+        stay = (1 - monthly_leave) ** 12          # share still subscribed a year later
+        still = [stay ** k for k in range(years)]  # year 1 = everyone, year 2 = stay, ...
+        out[name] = dict(yearly_gross_profit=yearly, monthly_leave_pct=monthly_leave * 100,
+                         still_subscribed_after_1yr_pct=stay * 100,
+                         three_year_gross_profit=sum(yearly * s for s in still))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -146,70 +168,56 @@ BASE = {r["year"]: r for r in base_forecast()}
 
 
 # ---------------------------------------------------------------------------
-# Strategic options: incremental revenue and operating income vs the base
+# Strategic options: extra revenue and extra operating profit vs the base
 # ---------------------------------------------------------------------------
 def option_A(p=None):
-    p = p or {}
-    hike = p.get("hike", A["A_hike"])
-    e = p.get("elasticity", A["A_elasticity"])
-    vc = p.get("vc", A["A_variable_cost"])
+    p = p or inputs("A")
     rows = []
-    price_mult, vol_mult = 1.0, 1.0
+    price_mult, subs_mult = 1.0, 1.0
     for y in A["option_years"]:
-        if y in A["A_hike_years"]:
-            k = A["A_hike_years"].index(y)
-            price_mult *= 1 + hike
-            vol_mult *= 1 + e[k] * hike
+        if y == 2027:
+            price_mult *= 1 + p["price_rise"]
+            subs_mult *= 1 - p["subs_lost_rise1"]
+        if y == 2029:
+            price_mult *= 1 + p["price_rise"]
+            subs_mult *= 1 - p["subs_lost_rise2"]
         b = BASE[y]
-        new_prem = b["premium_revenue"] * price_mult * vol_mult
-        d_rev = new_prem - b["premium_revenue"]
-        d_oi = d_rev * (1 - vc) - A["A_fixed"]
-        lost_subs = b["subs_ye"] * (1 - vol_mult)
-        rows.append(dict(year=y, d_revenue=d_rev, d_oi=d_oi, lost_subs=lost_subs))
+        extra_rev = b["premium_revenue"] * price_mult * subs_mult - b["premium_revenue"]
+        extra_profit = extra_rev * (1 - p["cost_share"]) - p["fixed_cost"]
+        rows.append(dict(year=y, d_revenue=extra_rev, d_oi=extra_profit,
+                         lost_subs=b["subs_ye"] * (1 - subs_mult)))
     return rows
 
 
 def option_B(p=None):
-    p = p or {}
-    scale = p.get("attach_scale", 1.0)
-    price = p.get("price", A["B_price_eur"])
-    vc = p.get("vc", A["B_variable_cost"])
-    fx = p.get("fixed_mult", 1.0)
+    p = p or inputs("B")
     rows = []
     for i, y in enumerate(A["option_years"]):
         b = BASE[y]
-        attached = b["avg_subs"] * A["B_eligible_share"][i] * A["B_attach_rate"][i] * scale
-        rev = attached * price * 12
-        retention_gain = attached * A["B_churn_reduction"] * b["arpu"] * 12 * A["premium_gross_margin"]
-        d_oi = rev * (1 - vc) + retention_gain - A["B_fixed"][i] * fx
-        rows.append(dict(year=y, d_revenue=rev, d_oi=d_oi, attached=attached,
-                         retention_gain=retention_gain))
+        users = b["avg_subs"] * ELIGIBLE_B[i] * ADOPTION_B[i] * p["adoption_vs_plan"]
+        rev = users * p["price"] * 12
+        kept = users * p["fewer_leave"] * b["arpu"] * 12 * A["premium_gross_margin"]
+        profit = rev * (1 - p["cost_share"]) + kept - FIXED_B[i] * p["fixed_cost_vs_plan"]
+        rows.append(dict(year=y, d_revenue=rev, d_oi=profit, attached=users, retention_gain=kept))
     return rows
 
 
 def option_C(p=None):
-    p = p or {}
-    g = p.get("extra_growth", A["C_extra_growth"])
-    vc = p.get("vc", A["C_variable_cost"])
-    fixed = p.get("fixed", A["C_fixed"])
+    p = p or inputs("C")
     rows = []
     for i, y in enumerate(A["option_years"]):
-        b = BASE[y]
-        d_rev = b["ad_revenue"] * ((1 + g) ** (i + 1) - 1)
-        rows.append(dict(year=y, d_revenue=d_rev, d_oi=d_rev * (1 - vc) - fixed))
+        extra_rev = BASE[y]["ad_revenue"] * ((1 + p["extra_ad_growth"]) ** (i + 1) - 1)
+        rows.append(dict(year=y, d_revenue=extra_rev,
+                         d_oi=extra_rev * (1 - p["cost_share"]) - p["fixed_cost"]))
     return rows
 
 
 def option_D(p=None):
-    p = p or {}
-    r0 = p.get("rev0", A["D_rev_2027"])
-    g = p.get("growth", A["D_growth"])
-    vc = p.get("vc", A["D_variable_cost"])
-    fixed = p.get("fixed", A["D_fixed"])
+    p = p or inputs("D")
     rows = []
     for i, y in enumerate(A["option_years"]):
-        d_rev = r0 * (1 + g) ** i
-        rows.append(dict(year=y, d_revenue=d_rev, d_oi=d_rev * (1 - vc) - fixed))
+        rev = p["revenue_2027"] * (1 + p["growth"]) ** i
+        rows.append(dict(year=y, d_revenue=rev, d_oi=rev * (1 - p["cost_share"]) - p["fixed_cost"]))
     return rows
 
 
@@ -221,21 +229,16 @@ OPTIONS = {
 }
 
 
-def npv(rows, rate=None):
-    return sum(r["d_oi"] * (1 - A["tax_rate"]) * disc(r["year"], rate) for r in rows)
+def five_year_profit(rows):
+    return sum(r["d_oi"] for r in rows)
 
 
-def npv_with_terminal(rows, g=0.02):
-    """NPV plus a terminal value that assumes the 2031 profit continues, growing at g."""
-    last = rows[-1]["d_oi"] * (1 - A["tax_rate"])
-    return npv(rows) + last * (1 + g) / (A["wacc"] - g) * disc(rows[-1]["year"])
-
-
-def payback_year(rows):
-    cum = 0
+def earned_back_year(rows):
+    """First year in which the option's running total of extra profit is above zero."""
+    running = 0
     for r in rows:
-        cum += r["d_oi"]
-        if cum > 0:
+        running += r["d_oi"]
+        if running > 0:
             return r["year"]
     return None
 
@@ -244,94 +247,57 @@ def summarize_options():
     res = {}
     for k, (name, fn) in OPTIONS.items():
         rows = fn()
-        res[k] = dict(name=name, rows=rows, npv=npv(rows),
-                      rev_2029=[r for r in rows if r["year"] == 2029][0]["d_revenue"],
-                      oi_2029=[r for r in rows if r["year"] == 2029][0]["d_oi"],
-                      oi_2031=rows[-1]["d_oi"],
-                      cum_rev=sum(r["d_revenue"] for r in rows),
-                      cum_oi=sum(r["d_oi"] for r in rows),
-                      npv_tv=npv_with_terminal(rows),
-                      payback=payback_year(rows))
+        by = {r["year"]: r for r in rows}
+        res[k] = dict(name=name, rows=rows, five_year_profit=five_year_profit(rows),
+                      five_year_revenue=sum(r["d_revenue"] for r in rows),
+                      rev_2029=by[2029]["d_revenue"], oi_2029=by[2029]["d_oi"],
+                      oi_2031=by[2031]["d_oi"], earned_back=earned_back_year(rows))
     return res
 
 
 # ---------------------------------------------------------------------------
-# Monte Carlo
+# Three scenarios per option: every uncertain input at its bad, expected or good value
 # ---------------------------------------------------------------------------
-def tri(rng, lo, mode, hi):
-    return rng.triangular(lo, hi, mode)
+def scenarios():
+    out = {}
+    for k, (_, fn) in OPTIONS.items():
+        out[k] = {case: five_year_profit(fn(inputs(k, case))) for case in SCENARIOS}
+    return out
 
 
-def monte_carlo():
-    rng = random.Random(A["mc_seed"])
-    out = {k: [] for k in OPTIONS}
-    for _ in range(A["mc_runs"]):
-        out["A"].append(npv(option_A(dict(
-            elasticity=[tri(rng, -0.6, -0.25, -0.1), tri(rng, -1.4, -0.5, -0.2)],
-            vc=tri(rng, 0.62, 0.65, 0.72)))))
-        out["B"].append(npv(option_B(dict(
-            attach_scale=tri(rng, 0.35, 1.0, 1.5), price=tri(rng, 3.99, 4.99, 5.99),
-            vc=tri(rng, 0.55, 0.60, 0.72), fixed_mult=tri(rng, 0.8, 1.0, 1.6)))))
-        out["C"].append(npv(option_C(dict(
-            extra_growth=tri(rng, 0.0, 0.06, 0.10), vc=tri(rng, 0.65, 0.70, 0.78),
-            fixed=tri(rng, 120, 150, 200)))))
-        out["D"].append(npv(option_D(dict(
-            rev0=tri(rng, 150, 250, 350), growth=tri(rng, 0.2, 0.4, 0.6),
-            vc=tri(rng, 0.45, 0.50, 0.60), fixed=tri(rng, 180, 220, 280)))))
-    stats = {}
-    for k, v in out.items():
-        s = sorted(v)
-        n = len(s)
-        stats[k] = dict(mean=sum(s) / n, p5=s[int(0.05 * n)], p50=s[n // 2], p95=s[int(0.95 * n)],
-                        prob_positive=sum(1 for x in s if x > 0) / n * 100,
-                        downside_p5=s[int(0.05 * n)])
-    return out, stats
-
-
-# ---------------------------------------------------------------------------
-# Sensitivity (tornado) for option B
-# ---------------------------------------------------------------------------
-def tornado_B():
-    base = npv(option_B())
-    tests = [
-        ("Attach rate (-50% / +50%)", dict(attach_scale=0.5), dict(attach_scale=1.5)),
-        ("Add-on price (EUR 3.99 / 5.99)", dict(price=3.99), dict(price=5.99)),
-        ("Rights-holder + delivery cost (70% / 55%)", dict(vc=0.70), dict(vc=0.55)),
-        ("Fixed cost (+50% / -20%)", dict(fixed_mult=1.5), dict(fixed_mult=0.8)),
-    ]
+def what_if_B():
+    """Change one input at a time to its bad or good value; keep the rest as expected."""
+    labels = {"adoption_vs_plan": "Adoption (35% / 150% of plan)",
+              "price": "Add-on price (€3.99 / €5.99)",
+              "cost_share": "Rights-holder + delivery cost (72% / 55%)",
+              "fixed_cost_vs_plan": "Fixed cost (+60% / −20%)"}
     rows = []
-    for label, lo, hi in tests:
-        rows.append(dict(label=label, low=npv(option_B(lo)), high=npv(option_B(hi))))
-    rows.append(dict(label="Cost of capital (11.5% / 7.5%)", low=npv(option_B(), 0.115),
-                     high=npv(option_B(), 0.075)))
+    for key, label in labels.items():
+        bad, _, good = INPUTS["B"][key]
+        rows.append(dict(label=label,
+                         low=five_year_profit(option_B(inputs("B", **{key: bad}))),
+                         high=five_year_profit(option_B(inputs("B", **{key: good})))))
     rows.sort(key=lambda r: abs(r["high"] - r["low"]), reverse=True)
-    return base, rows
+    return five_year_profit(option_B()), rows
 
 
-def breakeven_attach_B():
-    """Attach-rate scale at which option B's NPV is zero (bisection)."""
-    lo, hi = 0.0, 2.0
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        if npv(option_B(dict(attach_scale=mid))) > 0:
-            hi = mid
-        else:
-            lo = mid
-    return hi
+def adoption_table_B():
+    return [dict(adoption_vs_plan=s, five_year_profit=five_year_profit(option_B(inputs("B", adoption_vs_plan=s))))
+            for s in (0.1, 0.2, 0.25, 0.5, 0.75, 1.0, 1.5)]
 
 
 # ---------------------------------------------------------------------------
-# Weighted decision matrix
+# Weighted decision matrix (scores 1-5, weighted average = SUMPRODUCT in Excel)
 # ---------------------------------------------------------------------------
 CRITERIA = [
-    ("Financial value (risk-adjusted NPV)", 0.25),
+    ("Financial value (expected five-year profit)", 0.25),
     ("Margin quality and durability", 0.15),
     ("Listener trust and price fairness", 0.15),
     ("Artist and rights-holder alignment", 0.15),
     ("Execution risk", 0.10),
     ("Competitive differentiation", 0.20),
 ]
-# Scores 1-5. Financial value is filled from the Monte Carlo mean; the rest are
+# Financial value is scaled from the expected five-year profit; the rest are
 # judgment scores explained criterion by criterion in Chapter 9.
 JUDGMENT = {
     "A": [None, 2, 1, 3, 5, 1],
@@ -339,58 +305,31 @@ JUDGMENT = {
     "C": [None, 3, 4, 2, 2, 3],
     "D": [None, 4, 4, 3, 2, 4],
 }
+WEIGHT_SETS = {
+    "Report weights": [w for _, w in CRITERIA],
+    "Equal weights": [1 / 6] * 6,
+    "Money 50%, the rest 10% each": [0.5, 0.1, 0.1, 0.1, 0.1, 0.1],
+    "Money only": [1, 0, 0, 0, 0, 0],
+}
 
 
-def decision_matrix(mc_stats):
-    means = {k: v["mean"] for k, v in mc_stats.items()}
-    lo, hi = min(means.values()), max(means.values())
+def decision_matrix(opts):
+    profit = {k: v["five_year_profit"] for k, v in opts.items()}
+    lo, hi = min(profit.values()), max(profit.values())
     table = {}
     for k in OPTIONS:
         s = list(JUDGMENT[k])
-        s[0] = round(1 + 4 * (means[k] - lo) / (hi - lo), 1)
-        total = sum(score * w for score, (_, w) in zip(s, CRITERIA))
-        table[k] = dict(scores=s, total=total)
+        s[0] = round(1 + 4 * (profit[k] - lo) / (hi - lo), 1)   # lowest = 1, highest = 5
+        table[k] = dict(scores=s, total=sum(a * w for a, (_, w) in zip(s, CRITERIA)))
     return table
 
 
-# ---------------------------------------------------------------------------
-# DCF and reverse DCF (valuation cross-check)
-# ---------------------------------------------------------------------------
-def dcf(growth_path, wacc=None, g_term=0.03, fcf0=None):
-    wacc = A["wacc"] if wacc is None else wacc
-    fcf = fcf0 if fcf0 is not None else D.Q2_26["ltm_fcf"]
-    pv = 0
-    for i, g in enumerate(growth_path, start=1):
-        fcf *= 1 + g
-        pv += fcf / (1 + wacc) ** i
-    tv = fcf * (1 + g_term) / (wacc - g_term)
-    pv_tv = tv / (1 + wacc) ** len(growth_path)
-    ev = pv + pv_tv
-    equity = ev + D.Q2_26["cash_and_investments"]
-    return dict(ev=ev, equity_eur=equity, equity_usd_bn=equity * A["eur_usd"] / 1000,
-                tv_share=pv_tv / ev * 100)
-
-
-DCF_GROWTH = [0.16, 0.14, 0.12, 0.10, 0.08]
-
-
-def dcf_grid():
-    waccs = [0.085, 0.090, 0.095, 0.100, 0.105]
-    gs = [0.020, 0.025, 0.030, 0.035, 0.040]
-    return waccs, gs, [[dcf(DCF_GROWTH, w, g)["equity_usd_bn"] for g in gs] for w in waccs]
-
-
-def reverse_dcf():
-    """Constant 5-year FCF growth the market cap implies (terminal 3%, WACC 9.5%)."""
-    target = D.MARKET["market_cap_usd_bn"]
-    lo, hi = -0.1, 0.6
-    for _ in range(80):
-        mid = (lo + hi) / 2
-        if dcf([mid] * 5)["equity_usd_bn"] < target:
-            lo = mid
-        else:
-            hi = mid
-    return mid
+def weight_check(dm):
+    out = {}
+    for name, w in WEIGHT_SETS.items():
+        totals = {k: sum(a * b for a, b in zip(w, dm[k]["scores"])) for k in dm}
+        out[name] = dict(totals=totals, first=max(totals, key=totals.get))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -400,7 +339,7 @@ def recommended_path(opts):
     """Base vs base + B (the recommendation) vs base + A (the default path).
 
     C is treated as an operating fix inside the base budget and D as a pilot,
-    so neither adds incremental cash flows to the plan."""
+    so neither adds extra profit to the plan."""
     def add(k, y, field):
         return sum(r[field] for r in opts[k]["rows"] if r["year"] == y)
 
@@ -433,63 +372,52 @@ def run():
     os.makedirs(OUT, exist_ok=True)
     hist = history()
     opts = summarize_options()
-    mc_raw, mc = monte_carlo()
-    dm = decision_matrix(mc)
-    tb_base, tb = tornado_B()
+    sc = scenarios()
+    dm = decision_matrix(opts)
+    wi_base, wi = what_if_B()
     plan = recommended_path(opts)
-    waccs, gs, grid = dcf_grid()
     results = dict(
-        history=hist, cvp_2024=cvp(2024), cvp_2025=cvp(2025),
-        clv_standard=clv(D.PREMIUM_ARPU_REPORTED_2025, A["premium_gross_margin"], 0.02),
-        clv_superfan=dict(**clv(D.PREMIUM_ARPU_REPORTED_2025 + A["B_price_eur"],
-                                (D.PREMIUM_ARPU_REPORTED_2025 * A["premium_gross_margin"]
-                                 + A["B_price_eur"] * (1 - A["B_variable_cost"]))
-                                / (D.PREMIUM_ARPU_REPORTED_2025 + A["B_price_eur"]), 0.01)),
-        base=base_forecast(), options={k: {kk: vv for kk, vv in v.items()} for k, v in opts.items()},
-        mc=mc, decision=dm, tornado_base=tb_base, tornado=tb, breakeven_attach=breakeven_attach_B(),
-        plan=plan, dcf_base=dcf(DCF_GROWTH), dcf_grid=dict(waccs=waccs, gs=gs, grid=grid),
-        implied_growth=reverse_dcf(), assumptions=A,
-        p_b_beats_a=sum(1 for b, a in zip(mc_raw["B"], mc_raw["A"]) if b > a) / len(mc_raw["A"]))
+        history=hist, cost_split_2025=cost_split(2025), subscriber_value=subscriber_value(),
+        base=base_forecast(), options=opts, scenarios=sc, decision=dm,
+        weight_check=weight_check(dm), what_if_base=wi_base, what_if=wi,
+        adoption_table=adoption_table_B(), plan=plan, assumptions=A, inputs=INPUTS)
     write_csv("spotify_history_2016_2025.csv", hist)
     write_csv("spotify_quarterly_2025_2026.csv", [dict(quarter=q, revenue=r, operating_income=o, subs=s, mau=m, gross_margin=g)
                                                    for q, r, o, s, m, g in zip(D.QUARTERS, D.Q_REVENUE, D.Q_OPERATING_INCOME, D.Q_SUBS, D.Q_MAU, D.Q_GROSS_MARGIN)])
     write_csv("base_forecast_2026_2031.csv", results["base"])
-    rows = []
-    for k, o in opts.items():
-        for r in o["rows"]:
-            rows.append(dict(option=o["name"], year=r["year"], d_revenue=r["d_revenue"], d_operating_income=r["d_oi"]))
-    write_csv("option_cashflows.csv", rows)
-    write_csv("monte_carlo_summary.csv", [dict(option=OPTIONS[k][0], **v) for k, v in mc.items()])
+    write_csv("option_profit_2027_2031.csv",
+              [dict(option=o["name"], year=r["year"], extra_revenue=r["d_revenue"], extra_operating_profit=r["d_oi"])
+               for o in opts.values() for r in o["rows"]])
+    write_csv("scenarios_five_year_profit.csv",
+              [dict(option=OPTIONS[k][0], **{c: v[c] for c in SCENARIOS}) for k, v in sc.items()])
+    write_csv("decision_matrix.csv",
+              [dict(option=OPTIONS[k][0], **{c: s for (c, _), s in zip(CRITERIA, d["scores"])}, weighted_score=d["total"])
+               for k, d in dm.items()])
     write_csv("recommended_plan.csv", plan)
     with open(os.path.join(OUT, "model_results.json"), "w") as f:
         json.dump({k: v for k, v in results.items() if k != "history"}, f, indent=1, default=float)
-    return results, mc_raw
+    return results
 
 
 if __name__ == "__main__":
-    R, _ = run()
-    print("CVP 2025:", {k: round(v, 2) for k, v in R["cvp_2025"].items()})
-    print("CVP 2024:", {k: round(v, 2) for k, v in R["cvp_2024"].items()})
-    print("CLV std:", {k: round(v, 2) for k, v in R["clv_standard"].items()})
-    print("CLV superfan:", {k: round(v, 2) for k, v in R["clv_superfan"].items()})
+    R = run()
+    print("Cost split 2025:", {k: round(v, 1) for k, v in R["cost_split_2025"].items()})
+    print("Subscriber value:", {k: {kk: round(vv, 2) for kk, vv in v.items()} for k, v in R["subscriber_value"].items()})
     for r in R["base"]:
         print("BASE", {k: round(v, 1) for k, v in r.items()})
     for k, o in R["options"].items():
-        print(k, o["name"], "NPV", round(o["npv"]), "rev29", round(o["rev_2029"]), "oi29", round(o["oi_2029"]),
-              "oi31", round(o["oi_2031"]), "cumOI", round(o["cum_oi"]), "payback", o["payback"], "npv_tv", round(o["npv_tv"]))
+        print(k, o["name"], "5yr profit", round(o["five_year_profit"]), "5yr rev", round(o["five_year_revenue"]),
+              "oi29", round(o["oi_2029"]), "oi31", round(o["oi_2031"]), "earned back", o["earned_back"])
         print("   ", [(r["year"], round(r["d_revenue"]), round(r["d_oi"])) for r in o["rows"]])
-    for k, s in R["mc"].items():
-        print("MC", k, {kk: round(vv) for kk, vv in s.items()})
+    for k, s in R["scenarios"].items():
+        print("SCENARIO", k, {c: round(v) for c, v in s.items()})
     for k, d in R["decision"].items():
-        print("DM", k, d)
-    print("Tornado base", round(R["tornado_base"]), [(t["label"], round(t["low"]), round(t["high"])) for t in R["tornado"]])
-    print("P(B>A)", round(R["p_b_beats_a"], 3))
-    print("Breakeven attach scale", round(R["breakeven_attach"], 3))
+        print("DM", k, d["scores"], round(d["total"], 2))
+    for name, w in R["weight_check"].items():
+        print("WEIGHTS", name, {k: round(v, 2) for k, v in w["totals"].items()}, "first:", w["first"])
+    print("What-if B, expected", round(R["what_if_base"]), [(t["label"], round(t["low"]), round(t["high"])) for t in R["what_if"]])
+    print("Adoption table B", [(a["adoption_vs_plan"], round(a["five_year_profit"])) for a in R["adoption_table"]])
     for r in R["plan"]:
         print("PLAN", {k: round(v, 1) for k, v in r.items()})
-    print("DCF", {k: round(v, 1) for k, v in R["dcf_base"].items()})
-    print("Implied FCF growth", round(R["implied_growth"] * 100, 1))
     print("Option A lost subs", [(r["year"], round(r["lost_subs"], 1)) for r in R["options"]["A"]["rows"]])
-    print("Option B attached", [(r["year"], round(r["attached"], 1)) for r in R["options"]["B"]["rows"]])
-    for h in R["history"]:
-        print({k: round(v, 2) if isinstance(v, float) else v for k, v in h.items()})
+    print("Option B users", [(r["year"], round(r["attached"], 1)) for r in R["options"]["B"]["rows"]])

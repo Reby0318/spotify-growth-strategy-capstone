@@ -1,7 +1,5 @@
 # References {.unnumbered}
 
-Agrawal, A., Gans, J., & Goldfarb, A. (2018). *Prediction machines: The simple economics of artificial intelligence*. Harvard Business Review Press.
-
 Aguiar, L., Reimers, I., & Waldfogel, J. (2024). Platforms and the transformation of the content industries. *Journal of Economics & Management Strategy, 33*(2), 317–326. https://doi.org/10.1111/jems.12519
 
 Aguiar, L., & Waldfogel, J. (2021). Platforms, power, and promotion: Evidence from Spotify playlists. *The Journal of Industrial Economics, 69*(3), 653–691. https://doi.org/10.1111/joie.12263
@@ -27,8 +25,6 @@ Edwards, P. J., Vaz Serra, P., & Edwards, M. (2024). *Managing project risks* (2
 eMarketer. (2026). *Spotify's Q1 results overshadowed by ad struggles and weak guidance.* https://www.emarketer.com/content/spotify-s-q1-results-overshadowed-by-ad-struggles-weak-guidance
 
 Froeb, L. (2023). *Managerial economics: A problem solving approach* (6th ed.). Cengage Learning.
-
-Gupta, S., Lehmann, D. R., & Stuart, J. A. (2004). Valuing customers. *Journal of Marketing Research, 41*(1), 7–18. https://doi.org/10.1509/jmkr.41.1.7.25084
 
 Hracs, B. J., & Webster, J. (2021). From selling songs to engineering experiences: Exploring the competitive strategies of music streaming platforms. *Journal of Cultural Economy, 14*(2), 240–257. https://doi.org/10.1080/17530350.2020.1819374
 
@@ -64,8 +60,6 @@ Rogers, E. M. (2003). *Diffusion of innovations* (5th ed.). Free Press.
 
 RouteNote. (2026). *Is Spotify's super premium tier still coming?* https://routenote.com/blog/is-spotifys-super-premium-tier-still-coming/
 
-Simply Wall St. (2026). *Spotify Technology (NYSE:SPOT).* https://simplywall.st/stocks/us/media/nyse-spot/spotify-technology
-
 SoundGuys. (2026). *Spotify confirms US subscription price hike.* https://www.soundguys.com/spotify-confirms-us-subscription-price-hike-151412/
 
 Spotify. (2025). *Daniel Ek to become Executive Chairman* [Press release]. https://newsroom.spotify.com/2025-09-30/spotify-announcement-daniel-ek-executive-chairman/
@@ -86,6 +80,6 @@ Variety. (2025). *Spotify partners with Sony, Universal, Warner and more to deve
 
 # Appendix: Assumptions and Reproducibility {.unnumbered}
 
-All assumptions are listed with their values in `analysis/model.py` (the `ASSUMPTIONS` dictionary) and summarized in Tables 7.1 and 7.3–7.6. Monte Carlo ranges: Option A elasticities triangular(−0.6, −0.25, −0.1) and (−1.4, −0.5, −0.2), variable cost (62%, 65%, 72%); Option B attach-rate scale (0.35, 1.0, 1.5), price (€3.99, €4.99, €5.99), variable cost (55%, 60%, 72%), fixed-cost multiplier (0.8, 1.0, 1.6); Option C extra growth (0, 6%, 10%), variable cost (65%, 70%, 78%), fixed cost (€120M, €150M, €200M); Option D revenue (€150M, €250M, €350M), growth (20%, 40%, 60%), variable cost (45%, 50%, 60%), fixed cost (€180M, €220M, €280M). Random seed 2026.
+All assumptions are listed with their values in the Excel workbook (`model/Spotify_options_model.xlsx`, Inputs sheet) and in `analysis/model.py`, and summarized in Tables 7.1 and 7.3–7.6. Bad / expected / good values: Option A subscribers who leave after the first increase 4.8% / 2% / 0.8% and after the second 11.2% / 4% / 1.6%, share of extra revenue paid out 72% / 65% / 62%; Option B adoption 35% / 100% / 150% of plan, price €3.99 / €4.99 / €5.99, rights-holder and delivery share 72% / 60% / 55%, fixed cost 160% / 100% / 80% of plan; Option C extra ad growth 0 / 6 / 10 points a year, share paid out 78% / 70% / 65%, annual investment €200M / €150M / €120M; Option D 2027 revenue €150M / €250M / €350M, growth 20% / 40% / 60%, share paid out 60% / 50% / 45%, fixed cost €280M / €220M / €180M.
 
-To reproduce every number and figure: `pip install -r requirements.txt`, then `python analysis/model.py` and `python analysis/charts.py`.
+To reproduce every number: open the workbook in Excel or Google Sheets, or run `python analysis/model.py` and `python analysis/charts.py` after `pip install -r requirements.txt`.

@@ -1,6 +1,8 @@
 # Corrections and updates (December 2026)
 
-The report in `report/` is the version submitted in October 2026 and is left unchanged. This page lists what a December 2026 check against free, public sources found. The financials taken from Spotify's SEC filings all reproduce.
+**December 2026 rebuild.** The model and report were rebuilt with plain arithmetic: five-year profit totals, bad, expected and good cases, and one-at-a-time what-ifs replace net present value, Monte Carlo simulation, discounted cash flow and lifetime-value formulas. The model is now also an Excel workbook (`model/Spotify_options_model.xlsx`). The recommendation is unchanged. The version submitted in October 2026 is in the git history (commit 47c4961).
+
+This page lists what a December 2026 check against free, public sources found. The financials taken from Spotify's SEC filings all reproduce. The US price ranking and the Tencent figure are fixed in the rebuilt report; the other rows still apply to its text.
 
 ## Corrections
 
@@ -21,7 +23,7 @@ The report in `report/` is the version submitted in October 2026 and is left unc
 ## What this means for the recommendation
 
 Spotify's own move to paid add-ons supports leading with Option B. Three parts of the plan need revisiting:
-- **Price.** The report assumes about US$5.99; the reported price is US$4–5. Break-even and NPV have not yet been re-run at a lower price such as US$4.49.
+- **Price.** The report assumes about US$5.99; the reported price is US$4–5. In the rebuilt model, an average add-on price of €3.99 a month still adds about €2.5 billion of operating profit over 2027–2031 (Table 8.4).
 - **Licensing gate G1** (two majors plus Merlin) is not met today: one major plus Merlin, Kobalt and Believe.
 - **Timing.** Spotify is aiming for Q1 2027, ahead of the report's mid-2027 pilot.
 
@@ -29,4 +31,4 @@ Spotify's own move to paid add-ons supports leading with Option B. Three parts o
 
 - Average headcount of 9,123 (2023) and 7,287 (2025): check Spotify's 20-F, Item 6.D.
 - The 46% paying share used as the 2019 starting point: check Spotify's 2019 filing. The 2025 end point (39%) fits the 290 million subscribers at end-2025.
-- Some references need a login or are reposts (Billboard Pro, Simply Wall St, Mezha, Rightstech, DJ Mag, RouteNote, Interspace Music). Free replacements are SEC filings, the Spotify Newsroom, Music Business Worldwide or Digital Music News.
+- Some references need a login or are reposts (Billboard Pro, Mezha, Rightstech, DJ Mag, RouteNote, Interspace Music). Free replacements are SEC filings, the Spotify Newsroom, Music Business Worldwide or Digital Music News.

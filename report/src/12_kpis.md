@@ -18,7 +18,7 @@ The KPIs are organized in three layers: a few *company outcomes* that the board 
 | Driver | Add-on attach rate | Add-on subs ÷ eligible Premium subs | — | ≥11% of eligible (≈8% of all subs) | Billing, weekly | GM, Encore |
 | Driver | Add-on monthly churn | Add-on cancellations ÷ opening add-on subs | — | ≤1.0% | Billing, weekly | GM, Encore |
 | Driver | Perk redemption rate | Add-on members redeeming ≥1 perk in 90 days ÷ add-on members | — | ≥60% | Product analytics, weekly | Product |
-| Driver | Add-on contribution margin | (Add-on revenue − rights share − delivery) ÷ add-on revenue | — | ≥40% | Finance, monthly | Finance |
+| Driver | Share of add-on revenue kept | (Add-on revenue − rights share − delivery) ÷ add-on revenue | — | ≥40% | Finance, monthly | Finance |
 | Driver | Participating artists | Artists with ≥1 active perk | — | ≥5,000 | Partner portal, monthly | Music Partnerships |
 | Guardrail | Premium monthly churn | Premium cancellations ÷ opening subs | ~2.0% (benchmark) | No increase | Billing, weekly | Finance |
 | Guardrail | Price-fairness score | % of surveyed users agreeing "Spotify is fairly priced" | Set in Q4 2026 survey | No decline | Quarterly survey | Marketing |
@@ -39,14 +39,14 @@ The KPI dashboard should answer three questions on one screen: *Are we on plan? 
 3. **A guardrail strip** with green, amber, or red status (always with a label, never color alone) for churn, fairness, conversion, payouts, and ticket fairness.
 4. **Filters** for market, launch phase, and time period.
 
-## Predictive models that support the KPIs
+## Scores that support the KPIs
 
-Predictive modeling makes prediction cheap; the advantage goes to whoever decides best with the predictions (Agrawal et al., 2018). Two models would make the add-on more effective:
+Two simple scores, built as checklists of points, would make the add-on more effective:
 
-- **Superfan propensity score.** A classification model that estimates each Premium user's likelihood of buying the add-on, based on listening concentration (share of time on top artists), saves and shares, merchandise clicks, concert-page visits, and Wrapped engagement. It would target in-app offers to the users most likely to value them and avoid annoying everyone else.
-- **Churn-risk model.** A model that flags add-on members at risk of cancelling, for example those who have not redeemed a perk in 60 days, so the team can intervene with a relevant perk.
+- **Superfan score.** A points score that adds points for signs a Premium user may want the add-on: listening concentration (share of time on top artists), saves and shares, merchandise clicks, concert-page visits, and Wrapped engagement. It would target in-app offers to the users most likely to value them and avoid annoying everyone else.
+- **Churn-risk flag.** A simple rule that flags add-on members at risk of cancelling, for example those who have not redeemed a perk in 60 days, so the team can intervene with a relevant perk.
 
-Both models must be validated locally and monitored after launch. My Business Intelligence discussion of the Epic sepsis model showed how a model that performs well in development can fail quietly in practice; the same discipline applies here.
+Both scores must be checked against what members actually do after launch, market by market. My Business Intelligence discussion of the Epic sepsis model showed how a score that looks good in development can fail quietly in practice; the same discipline applies here.
 
 ## Pilot experiment design
 
@@ -62,17 +62,11 @@ The most important uncertainty is adoption (Chapter 8). It can be tested directl
 | **Primary outcome** | Attach rate within 60 days of first offer |
 | **Secondary outcomes** | Add-on churn at 90 days; base Premium churn (guardrail); perk redemption |
 | **Duration** | 12 weeks (Q3 2027) |
-| **Analysis** | Difference in proportions between cells with 95% confidence intervals; logistic regression of attach on price, bundle, plan type, and engagement; revenue per offered user to find the profit-maximizing price |
+| **Analysis** | Attach rate in each cell, compared side by side and with the control group; attach rate by plan type and engagement level in a pivot table; revenue per offered user to find the most profitable price |
 
-**Sample size.** To detect a difference between a 5% and a 6% attach rate with 80% power at a 5% significance level, the standard formula for comparing two proportions gives:
+**Sample size.** Each cell needs enough users that a one-point difference in attach rate, 5% against 6%, stands out from chance. A standard sample-size calculator for comparing two percentages gives about **8,200 users per cell**, or roughly 49,000 users across six cells plus a control group in each market. That is a tiny fraction of Spotify's US and UK Premium base, so the pilot can be run without any public announcement and with minimal risk to the brand.
 
-::: {.formula}
-n per cell = (1.96 + 0.84)² × [0.05 × 0.95 + 0.06 × 0.94] ÷ (0.06 − 0.05)² ≈ 8,150
-:::
-
-Rounding up, each cell needs about **8,200 users**, or roughly 49,000 users across six cells plus a control group in each market. That is a tiny fraction of Spotify's US and UK Premium base, so the pilot can be run without any public announcement and with minimal risk to the brand.
-
-**Decision rule.** Choose the price and bundle with the highest *contribution per offered user* (attach rate × price × contribution margin), provided the guardrail metrics show no statistically significant increase in base Premium churn. If no cell reaches the 2% break-even attach rate, do not proceed (gate G3).
+**Decision rule.** Choose the price and bundle with the highest *profit per offered user* (attach rate × price × share kept after rights holders and delivery), provided base Premium churn in the test cells is no higher than in the control group. If no cell reaches a 2% attach rate, about the level at which the add-on stops making money, do not proceed (gate G3).
 
 ## Data governance
 

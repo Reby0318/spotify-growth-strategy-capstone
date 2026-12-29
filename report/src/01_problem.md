@@ -26,7 +26,6 @@ Management consultants frame a problem before they solve it, because a badly fra
 - Cost: research and development fell from €1.73 billion in 2023 to €1.39 billion in 2025. Cutting further risks the product quality that keeps users from switching.
 - Advertising: ad-supported users grew 14% year over year in Q2 2026, but ad revenue grew only 1%.
 - Supply: AI-generated music is flooding upload pipelines, threatening to dilute the royalty pool and make discovery harder (Rightstech, 2026).
-- Expectations: at a market value of about US$105 billion, investors already expect free cash flow to grow roughly 14% a year (Chapter 8).
 
 **Key question.** *Which growth lever should Spotify lead with in 2027–2031 to grow operating profit while protecting listener trust and its relationship with artists and rights holders?*
 
@@ -54,11 +53,11 @@ The issue tree below breaks the key question into parts that can each be answere
 | Branch | Sub-question | Evidence and tools | Chapter |
 |---|---|---|---|
 | 1. Where is the industry going? | How do streaming economics work, and who captures the value? | IFPI, MIDiA, academic research; PESTEL, five forces | 2–3 |
-| 2. How healthy is Spotify? | What drove the turnaround, and how much room for error is there? | SEC filings 2016–2026; ratios, CVP, cash flow | 4 |
-| 3. Who are the customers? | How price-sensitive are they, and who would pay more? | Pricing history, segmentation, CLV, superfan research | 5 |
+| 2. How healthy is Spotify? | What drove the turnaround, and how much room for error is there? | SEC filings 2016–2026; ratios, cost structure, cash flow | 4 |
+| 3. Who are the customers? | How price-sensitive are they, and who would pay more? | Pricing history, segmentation, subscriber value, superfan research | 5 |
 | 4. What could disrupt the plan? | AI content, artist economics, ad market, regulation | Industry data and news | 6 |
 | 5. What are the options? | Price, superfans, ads, new verticals | Option design with explicit assumptions | 7 |
-| 6. What is each worth? | NPV, risk, sensitivity, valuation context | Five-year model, Monte Carlo, DCF | 8 |
+| 6. What is each worth? | Five-year profit, bad and good cases, what-ifs | Five-year spreadsheet model, scenarios | 8 |
 | 7. Which should Spotify choose? | Trade-offs beyond money | Weighted decision matrix, game theory, bargaining | 9 |
 | 8. How would it be done? | Plan, risks, quality, KPIs, stakeholders | Roadmap, RACI, risk register, KPI dashboard | 10–13 |
 
@@ -66,6 +65,6 @@ The issue tree below breaks the key question into parts that can each be answere
 
 All company data come from Spotify's filings with the US Securities and Exchange Commission, retrieved directly through the SEC's XBRL data service and from quarterly shareholder releases. Industry data come from IFPI, MIDiA Research, Luminate, and Goldman Sachs (as reported by the trade press), and academic evidence comes from peer-reviewed journals.
 
-Three limitations matter. First, Spotify does not disclose churn, price elasticity, or its royalty rates, so these are estimated from indirect evidence and tested with sensitivity analysis. Second, a superfan tier at Spotify does not yet exist, so its adoption is projected from comparable products (mainly Tencent Music's Super VIP tier) rather than observed. Third, I am an outside analyst without access to internal data; a real engagement would replace my assumptions with Spotify's own A/B test results. The model is built to make that substitution easy.
+Three limitations matter. First, Spotify does not disclose churn, how many subscribers leave after a price rise, or its royalty rates, so these are estimated from indirect evidence and tested with bad- and good-case values. Second, a superfan tier at Spotify does not yet exist, so its adoption is projected from comparable products (mainly Tencent Music's Super VIP tier) rather than observed. Third, I am an outside analyst without access to internal data; a real engagement would replace my assumptions with Spotify's own A/B test results. The model is built to make that substitution easy.
 
 \newpage

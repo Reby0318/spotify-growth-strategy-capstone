@@ -14,7 +14,7 @@ For twelve years, the US Premium price did not change. Then it rose three times 
 
 ![Figure 5.2. Spotify US Premium Individual price history](../figures/fig09_price_history.png)
 
-Spotify does not publish price elasticity, but its results allow a rough test. If demand were elastic, each US increase should have been followed by a visible drop in subscriber growth. Table 5.1 shows what happened.
+Spotify does not publish how many subscribers leave after a price rise, but its results allow a rough test. If many listeners were put off by higher prices, each US increase should have been followed by a visible drop in subscriber growth. Table 5.1 shows what happened.
 
 *Table 5.1. Subscriber additions after US price increases*
 
@@ -26,13 +26,13 @@ Spotify does not publish price elasticity, but its results allow a rough test. I
 
 *Sources: Spotify quarterly shareholder releases; SoundGuys (2026).*
 
-This is not a controlled experiment. Global net additions include dozens of markets where prices did not change, and Q1 is a seasonally weak quarter. Still, the evidence is consistent: subscriber growth stayed close to 10% a year while ARPU recovered from €4.21 in 2021 to €4.63 in 2025 (Figure 5.3). That points to a low short-run price elasticity, which I estimate at roughly −0.1 to −0.3 for the first increase in a market. In Marketing Management I argued that Spotify's demand is inelastic for three textbook reasons: switching costs are high, the price is a small share of a household budget, and the company offers cheaper plans (Student, Duo, Family, and the free tier) that keep price-sensitive users from leaving entirely (Iacobucci, 2021).
+This is not a controlled experiment. Global net additions include dozens of markets where prices did not change, and Q1 is a seasonally weak quarter. Still, the evidence is consistent: subscriber growth stayed close to 10% a year while ARPU recovered from €4.21 in 2021 to €4.63 in 2025 (Figure 5.3). That suggests few subscribers leave after a first increase in a market: I estimate roughly 1 to 2 in 100 for an 8% rise. In Marketing Management I argued that Spotify's subscribers are slow to leave for three textbook reasons: switching costs are high, the price is a small share of a household budget, and the company offers cheaper plans (Student, Duo, Family, and the free tier) that keep price-sensitive users from leaving entirely (Iacobucci, 2021).
 
 ![Figure 5.3. Implied Premium ARPU and subscriber growth, 2019–2025](../figures/fig11_arpu_subs.png)
 
 *Note on method: ARPU is calculated as Premium revenue divided by the average of opening and closing subscribers, divided by 12. For 2025, this produces €4.63, exactly the figure Spotify reports, which confirms that the method is reliable for earlier years.*
 
-The more important question is whether elasticity stays low. Two pieces of evidence suggest it will not. First, Li et al. (2025) found that perceived fair pricing is among the strongest drivers of satisfaction, which in turn drives continued use. Each increase that customers see as unjustified uses up part of that goodwill. Second, Spotify's price premium over Apple and YouTube is now visible to anyone comparing services. In the model in Chapter 8, I therefore assume that a *second* extra increase meets "fairness fatigue," with elasticity doubling from −0.25 to −0.50, and I test values as high as −1.4.
+The more important question is whether subscribers stay this tolerant. Two pieces of evidence suggest it will not. First, Li et al. (2025) found that perceived fair pricing is among the strongest drivers of satisfaction, which in turn drives continued use. Each increase that customers see as unjustified uses up part of that goodwill. Second, Spotify's price premium over Apple and YouTube is now visible to anyone comparing services. In the model in Chapter 8, I therefore assume that a *second* extra increase meets "fairness fatigue": 4 in 100 subscribers leave after it, twice the 2 in 100 after the first, and the bad case tests 11 in 100.
 
 ## Segmentation: one price, very different listeners
 
@@ -72,35 +72,27 @@ A positioning statement for the recommended product would read:
 
 > *For music fans who want to be closer to the artists they love, Spotify Encore is the Premium add-on that turns listening into access: priority tickets, exclusive artist content, and licensed creative tools. Unlike other streaming services, only Spotify can recognize an artist's real fans from how they actually listen.*
 
-## Customer lifetime value
+## What a subscriber is worth over three years
 
-Customer lifetime value (CLV) measures what a customer is worth over their whole relationship with a firm, after accounting for the chance that they leave and for the time value of money. I used the same formula as in my Marketing coursework (Iacobucci, 2021; Gupta et al., 2004):
+To compare a standard subscriber with one who buys the add-on, I count the gross profit each brings over three years, after allowing for the chance that they cancel. I treat a euro next year the same as a euro today, to keep the arithmetic simple.
 
-::: {.formula}
-CLV = *m* × *r* ÷ (1 + *d* − *r*)
-:::
+*Table 5.3. Gross profit from a standard subscriber and a superfan add-on subscriber*
 
-where *m* is annual gross profit per customer, *r* is the annual retention rate, and *d* is the discount rate.
-
-*Table 5.3. CLV of a standard subscriber and a superfan add-on subscriber*
-
-| Input | Standard Premium | Premium + superfan add-on | Basis |
+| | Standard Premium | Premium + superfan add-on | Basis |
 |---|---|---|---|
 | Monthly revenue | €4.63 | €9.62 (€4.63 + €4.99) | Spotify 2025 ARPU; add-on price assumption |
-| Gross margin | 34.9% | 34.9% on base; 40% on add-on | Q2 2026 Premium margin; add-on after 60% rights and delivery cost |
-| Annual gross profit (*m*) | €19.39 | €43.34 | Calculated |
-| Monthly churn | 2.0% | 1.0% | Antenna benchmark; engaged users churn less |
-| Annual retention (*r*) | 78.5% | 88.6% | (1 − monthly churn)^12 |
-| Discount rate (*d*) | 9.5% | 9.5% | Cost of capital (Chapter 8) |
-| Lifetime multiplier | 2.53 | 4.25 | *r* / (1 + *d* − *r*) |
-| **Customer lifetime value** | **€49** | **€184** | |
+| Share kept as gross profit | 34.9% | 34.9% on base; 40% on add-on | Q2 2026 Premium margin; add-on after 60% rights and delivery cost |
+| Gross profit a year | €19.39 | €43.34 | Monthly revenue × 12 × share kept |
+| Subscribers who cancel each month | 2 in 100 | 1 in 100 | Antenna benchmark; engaged users cancel less |
+| Still subscribed a year later | 78.5% | 88.6% | 98 (or 99) in 100 stay each month, twelve months in a row |
+| **Gross profit over three years** | **€47** | **€116** | Year 1 in full, then years 2 and 3 × the share still subscribed |
 
 *Sources: Spotify Technology S.A. (2026a, 2026b); churn benchmark from Antenna as reported by Mezha (2024); author's calculations.*
 
-![Figure 5.5. Lifetime value of a standard subscriber versus a superfan add-on subscriber](../figures/fig15_clv.png)
+![Figure 5.5. Gross profit over three years: standard subscriber versus superfan add-on subscriber](../figures/fig15_subscriber_value.png)
 
-A superfan on the add-on is worth about 3.8 times a standard subscriber. A little more than half of that difference comes from the higher price; the rest comes from better retention. As in my earlier CLV analysis of an online retailer, the result is most sensitive to the retention rate: raising retention from 78.5% to 88.6% increases the lifetime multiplier by about two-thirds. Keeping engaged customers is worth more than finding new ones, and a product that deepens their engagement pays twice.
+Over three years, a subscriber on the add-on brings about 2.5 times the gross profit of a standard subscriber. Most of the difference comes from the higher price; the rest comes from staying longer, and that part grows the longer a subscriber is counted. As in my earlier customer-value analysis of an online retailer, keeping engaged customers is worth more than finding new ones, and a product that deepens their engagement pays twice.
 
-The CLV analysis does not prove that superfans will buy the add-on. It shows that *if* even a modest share of them do, each one is worth far more than a new standard subscriber, and that a strategy built around them should be judged on retention as well as revenue.
+This does not prove that superfans will buy the add-on. It shows that *if* even a modest share of them do, each one is worth far more than a new standard subscriber, and that a strategy built around them should be judged on retention as well as revenue.
 
 \newpage

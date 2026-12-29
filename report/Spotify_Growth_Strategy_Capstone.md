@@ -23,7 +23,7 @@ October 2026
 :::
 
 ::: {.titlebox}
-**The decision.** Spotify became profitable in 2024 by raising prices and cutting costs. Both levers are running out. This project asks which growth lever Spotify should lead with over the next five years, and answers it with public data, a financial model, a 10,000-run simulation, and an implementation plan.
+**The decision.** Spotify became profitable in 2024 by raising prices and cutting costs. Both levers are running out. This project asks which growth lever Spotify should lead with over the next five years, and answers it with public data, a spreadsheet model built from plain arithmetic, good- and bad-case scenarios, and an implementation plan.
 
 **The answer.** Launch a paid superfan add-on in 2027, keep base-price increases at the pace of inflation, and fix the advertising business inside the existing budget.
 :::
@@ -35,29 +35,29 @@ Integrates: Managerial Economics · Managerial Accounting · Managerial Finance 
 
 # Executive Summary {.unnumbered}
 
-**The situation.** Spotify is the world's largest audio streaming service, with 777 million monthly active users (MAU) and 300 million Premium subscribers at the end of June 2026 (Spotify Technology S.A., 2026b). After more than a decade of losses or near-breakeven results, it earned an operating profit of €1.37 billion in 2024 and €2.20 billion in 2025, a 12.8% operating margin, with €2.9 billion of free cash flow.
+**The situation.** Spotify is the world's largest audio streaming service, with 777 million monthly active users (MAU) and 300 million Premium subscribers at the end of June 2026 (Spotify Technology S.A., 2026b). After more than a decade of losses or results close to zero, it earned an operating profit of €1.37 billion in 2024 and €2.20 billion in 2025, a 12.8% operating margin, with €2.9 billion of free cash flow.
 
-**The complication.** That profit came from two levers that cannot be pulled forever. The first was price: the US Individual plan rose from $9.99 to $12.99 in three steps between July 2023 and February 2026, making Spotify the most expensive major music service in the United States. The second was cost discipline: average headcount fell from 9,123 in 2023 to 7,287 in 2025, and research and development spending fell from 13.0% to 8.1% of revenue. Meanwhile, advertising revenue has stalled (up 1% in Q2 2026 even as ad-supported users grew 14%), the share of users who pay has drifted from 46% to 39%, and AI-generated tracks now make up more than half of new uploads at a rival platform. The market price of Spotify's stock already assumes free cash flow will grow about 14% a year for the next five years.
+**The complication.** That profit came from two levers that cannot be pulled forever. The first was price: the US Individual plan rose from $9.99 to $12.99 in three steps between July 2023 and February 2026, the joint-highest price among major US music services (Amazon Music Unlimited also charges non-Prime members $12.99). The second was cost discipline: average headcount fell from 9,123 in 2023 to 7,287 in 2025, and research and development spending fell from 13.0% to 8.1% of revenue. Meanwhile, advertising revenue has stalled (up 1% in Q2 2026 even as ad-supported users grew 14%), the share of users who pay has drifted from 46% to 39%, and AI-generated tracks now make up more than half of new uploads at a rival platform.
 
 **The question.** Which growth lever should Spotify lead with from 2027 to 2031 to keep growing profit without eroding listener trust or its relationship with artists?
 
 **Options evaluated.**
 
-| Option | What it means | 5-year NPV (base case) | Simulated mean NPV | Weighted score |
+| Option | What it means | Extra operating profit, 2027–2031 (expected) | Bad case to good case | Weighted score |
 |---|---|---|---|---|
-| A. Price-led | Two extra 8% global price increases (2027, 2029) | €1.94B | €1.47B | 2.83 / 5 |
-| **B. Superfan add-on** | **Optional paid tier (~US$5.99/mo) with ticket access, artist content, licensed remix tools** | **€1.76B** | **€1.50B** | **4.50 / 5** |
-| C. Ad-led | Invest to lift ad revenue growth by 6 points a year | −€0.10B | −€0.17B | 2.40 / 5 |
-| D. Platform verticals | Scale paid audiobook, video and learning add-ons | €0.12B | €0.08B | 3.05 / 5 |
+| A. Price-led | Two extra 8% global price increases (2027, 2029) | €3.34B | −€0.05B to €5.01B | 2.85 / 5 |
+| **B. Superfan add-on** | **Optional paid tier (~US$5.99/mo) with ticket access, artist content, licensed remix tools** | **€3.20B** | **−€0.19B to €7.05B** | **4.45 / 5** |
+| C. Ad-led | Invest to lift ad revenue growth by 6 points a year | −€0.12B | −€1.00B to €0.69B | 2.40 / 5 |
+| D. Platform verticals | Scale paid audiobook, video and learning add-ons | €0.27B | −€0.95B to €2.14B | 3.02 / 5 |
 
-*NPV = net present value of incremental after-tax operating income, 2027–2031, discounted at 9.5%. Weighted score from a six-criterion decision matrix (Chapter 9).*
+*Extra operating profit = the operating profit each option adds to the base case, summed over 2027–2031. The bad case sets every uncertain input to its worst value at once; the good case sets every one to its best. Weighted score from a six-criterion decision matrix (Chapter 9).*
 
-**Recommendation.** Lead with **Option B, a superfan add-on** (working name "Spotify Encore"), launched through a pilot in the US and UK in mid-2027 and rolled out in three phases through 2028. The price-led path looks slightly better on a five-year spreadsheet, but it buys that value by losing an estimated 22 million subscribers by 2029 and spending the trust that makes Spotify's demand inelastic in the first place. The superfan add-on earns a similar risk-adjusted value (mean NPV €1.50B vs €1.47B), overtakes the price-led path in annual profit by 2030, and is still growing in 2031 when the price path has flattened. It is also the only option that aligns Spotify's interests with those of artists and record labels, who supply 100% of the content and take roughly two-thirds of every euro.
+**Recommendation.** Lead with **Option B, a superfan add-on** (working name "Spotify Encore"), launched through a pilot in the US and UK in mid-2027 and rolled out in three phases through 2028. The price-led path adds slightly more profit over five years (€3.34B against €3.20B), but it does so by losing an estimated 22 million subscribers by 2029 and spending the trust that keeps subscribers from leaving when prices rise. The superfan add-on starts slower, earns more profit than the price-led path every year from 2030, and is still growing in 2031 when the price path has flattened. It is also the only option that aligns Spotify's interests with those of artists and record labels, who supply 100% of the content and take roughly two-thirds of every euro.
 
 **What the numbers say.**
 
-- A superfan who pays for the add-on is worth about **3.8 times** a standard subscriber over their lifetime (€184 vs €49 of gross profit), because they pay more *and* leave half as often.
-- The add-on breaks even even if adoption reaches only **18% of plan**, about 2% of eligible subscribers by 2029. Tencent Music's comparable tier reached roughly 16% of its paying users within three years.
+- Over three years, a subscriber who pays for the add-on brings about **2.5 times** the gross profit of a standard subscriber (€116 vs €47), because they pay more *and* leave half as often.
+- The add-on still makes money over five years if adoption reaches only **a fifth of plan**, about 2% of eligible subscribers by 2029. Tencent Music's comparable tier held about 16% of its paying users at the end of 2025.
 - Under the recommended plan, Spotify's operating margin rises from 12.8% (2025) to about **18.5% in 2029 and 20.9% in 2031**, compared with 18.9% in 2031 for the base case.
 - The biggest risk is not demand but **licensing**: labels must agree to terms before launch. The plan front-loads negotiations and offers labels a revenue share on the add-on.
 
@@ -74,9 +74,9 @@ Integrates: Managerial Economics · Managerial Accounting · Managerial Finance 
 
 # How to Read This Report {.unnumbered}
 
-**Facts and judgments are kept separate.** Every number that comes from a public source is cited in the text and listed in the References. Every number I estimated is an *assumption*, and all of them are collected in Appendix B, where a reader can see, challenge, and change them. The financial model is published with this report as Python code and as an Excel workbook, so every result can be reproduced.
+**Facts and judgments are kept separate.** Every number that comes from a public source is cited in the text and listed in the References. Every number I estimated is an *assumption*, and all of them are collected in Appendix B, where a reader can see, challenge, and change them. The financial model uses only arithmetic: growth rates, sums, percentages and weighted averages. It is published with this report as an Excel workbook built from formulas and as Python code, so every result can be reproduced.
 
-**Currency.** Spotify reports in euros, so the financial analysis is in euros (€). US list prices are quoted in US dollars because that is how customers see them. A rate of US$1.15 per euro is used only for the valuation cross-check in Chapter 8.
+**Currency.** Spotify reports in euros, so the financial analysis is in euros (€). US list prices are quoted in US dollars because that is how customers see them.
 
 **Period.** Historical data run from 2016 to the second quarter of 2026. The forecast and option analysis cover 2026–2031. "2025" means the fiscal year ended December 31, 2025.
 
@@ -87,16 +87,17 @@ Integrates: Managerial Economics · Managerial Accounting · Managerial Finance 
 | Course | Tools used in this project | Where |
 |---|---|---|
 | Managerial Economics | Economies of scale, platform economics, price discrimination, bargaining power, expected value under uncertainty, game theory | Ch. 2, 5, 7, 9 |
-| Managerial Accounting | Contribution-format income statement, cost-volume-profit, operating leverage, segment analysis, capital budgeting (NPV) | Ch. 4, 8 |
-| Managerial Finance | Free cash flow, discounted cash flow valuation, reverse DCF, sensitivity analysis | Ch. 4, 8 |
-| Marketing Management | 5Cs, segmentation-targeting-positioning, customer lifetime value, pricing, diffusion of innovation | Ch. 3, 5, 10 |
-| Business Analytics for Strategy | Descriptive statistics, Monte Carlo simulation, sensitivity (tornado), experiment design and sample size | Ch. 5, 8, 12 |
-| Business Intelligence | KPI design, dashboards, predictive models, data governance | Ch. 12 |
+| Managerial Accounting | Cost structure, segment analysis, relevant (incremental) revenue and cost | Ch. 4, 8 |
+| Managerial Finance | Free cash flow, five-year profit comparison, what-if analysis | Ch. 4, 8 |
+| Marketing Management | 5Cs, segmentation-targeting-positioning, subscriber value over three years, pricing, diffusion of innovation | Ch. 3, 5, 10 |
+| Business Analytics for Strategy | Descriptive statistics, bad/expected/good scenarios, one-at-a-time what-if analysis, correlation, test design | Ch. 5, 8, 12 |
+| Business Intelligence | KPI design, dashboards, scoring rules, data governance | Ch. 12 |
 | Management Consulting | Hypothesis-driven problem solving, issue tree, weighted decision matrix, stakeholder engagement, change management | Ch. 1, 9, 10 |
 | Project Risk & Quality Management | Project charter, stage gates, RACI, risk register and heat map, quality metrics | Ch. 10, 11 |
 | Business Sustainability & Governance | Stakeholder analysis, corporate social responsibility, ethics of pricing and AI | Ch. 6, 13 |
 
 \newpage
+
 # The Business Problem
 
 ## Why Spotify, and why now
@@ -125,7 +126,6 @@ Management consultants frame a problem before they solve it, because a badly fra
 - Cost: research and development fell from €1.73 billion in 2023 to €1.39 billion in 2025. Cutting further risks the product quality that keeps users from switching.
 - Advertising: ad-supported users grew 14% year over year in Q2 2026, but ad revenue grew only 1%.
 - Supply: AI-generated music is flooding upload pipelines, threatening to dilute the royalty pool and make discovery harder (Rightstech, 2026).
-- Expectations: at a market value of about US$105 billion, investors already expect free cash flow to grow roughly 14% a year (Chapter 8).
 
 **Key question.** *Which growth lever should Spotify lead with in 2027–2031 to grow operating profit while protecting listener trust and its relationship with artists and rights holders?*
 
@@ -153,11 +153,11 @@ The issue tree below breaks the key question into parts that can each be answere
 | Branch | Sub-question | Evidence and tools | Chapter |
 |---|---|---|---|
 | 1. Where is the industry going? | How do streaming economics work, and who captures the value? | IFPI, MIDiA, academic research; PESTEL, five forces | 2–3 |
-| 2. How healthy is Spotify? | What drove the turnaround, and how much room for error is there? | SEC filings 2016–2026; ratios, CVP, cash flow | 4 |
-| 3. Who are the customers? | How price-sensitive are they, and who would pay more? | Pricing history, segmentation, CLV, superfan research | 5 |
+| 2. How healthy is Spotify? | What drove the turnaround, and how much room for error is there? | SEC filings 2016–2026; ratios, cost structure, cash flow | 4 |
+| 3. Who are the customers? | How price-sensitive are they, and who would pay more? | Pricing history, segmentation, subscriber value, superfan research | 5 |
 | 4. What could disrupt the plan? | AI content, artist economics, ad market, regulation | Industry data and news | 6 |
 | 5. What are the options? | Price, superfans, ads, new verticals | Option design with explicit assumptions | 7 |
-| 6. What is each worth? | NPV, risk, sensitivity, valuation context | Five-year model, Monte Carlo, DCF | 8 |
+| 6. What is each worth? | Five-year profit, bad and good cases, what-ifs | Five-year spreadsheet model, scenarios | 8 |
 | 7. Which should Spotify choose? | Trade-offs beyond money | Weighted decision matrix, game theory, bargaining | 9 |
 | 8. How would it be done? | Plan, risks, quality, KPIs, stakeholders | Roadmap, RACI, risk register, KPI dashboard | 10–13 |
 
@@ -165,9 +165,10 @@ The issue tree below breaks the key question into parts that can each be answere
 
 All company data come from Spotify's filings with the US Securities and Exchange Commission, retrieved directly through the SEC's XBRL data service and from quarterly shareholder releases. Industry data come from IFPI, MIDiA Research, Luminate, and Goldman Sachs (as reported by the trade press), and academic evidence comes from peer-reviewed journals.
 
-Three limitations matter. First, Spotify does not disclose churn, price elasticity, or its royalty rates, so these are estimated from indirect evidence and tested with sensitivity analysis. Second, a superfan tier at Spotify does not yet exist, so its adoption is projected from comparable products (mainly Tencent Music's Super VIP tier) rather than observed. Third, I am an outside analyst without access to internal data; a real engagement would replace my assumptions with Spotify's own A/B test results. The model is built to make that substitution easy.
+Three limitations matter. First, Spotify does not disclose churn, how many subscribers leave after a price rise, or its royalty rates, so these are estimated from indirect evidence and tested with bad- and good-case values. Second, a superfan tier at Spotify does not yet exist, so its adoption is projected from comparable products (mainly Tencent Music's Super VIP tier) rather than observed. Third, I am an outside analyst without access to internal data; a real engagement would replace my assumptions with Spotify's own A/B test results. The model is built to make that substitution easy.
 
 \newpage
+
 # Industry Analysis: The Economics of Music Streaming
 
 ## A growing market built on subscriptions
@@ -224,6 +225,7 @@ Li et al. (2025) support this with survey evidence from 895 streaming users. Sat
 The PESTEL scan points to the same two forces repeatedly: a social shift toward fandom that a flat price cannot capture, and a technological shift toward AI content that threatens the value of the catalog unless it is governed. Both reappear in the options in Chapter 7.
 
 \newpage
+
 # Competitive Analysis
 
 ## Five forces
@@ -304,6 +306,7 @@ A resource is a sustainable advantage only if it is valuable, rare, hard to imit
 The table shows why a superfan strategy deserves serious attention. Spotify's one resource that passes all four tests is its knowledge of individual listeners, and the most direct commercial use of that knowledge, identifying and serving each artist's most devoted fans, is still largely unexploited. Price-led growth, by contrast, relies on a resource that offers no lasting advantage.
 
 \newpage
+
 # Financial Diagnosis: How Spotify Became Profitable
 
 This chapter asks two questions an investor or board member would ask before approving any new strategy: *What actually drove the turnaround?* and *How much room for error does the business have?*
@@ -379,7 +382,7 @@ The first half of 2026 confirms that the turnaround is holding. Revenue was €9
 
 *Source: Spotify Technology S.A. (2026b).*
 
-The pattern in Table 4.3 is operating leverage at work: revenue grew 14%, gross profit 21%, and operating income 61%. It is impressive, but it also shows how much of the profit growth depends on the top line continuing to grow faster than costs.
+The pattern in Table 4.3 shows costs growing more slowly than revenue: revenue grew 14%, gross profit 21%, and operating income 61%. It is impressive, but it also shows how much of the profit growth depends on the top line continuing to grow faster than costs.
 
 ## Cash generation
 
@@ -387,35 +390,33 @@ Free cash flow reached €2.87 billion in 2025, a 16.7% margin (Figure 4.6). Spo
 
 ![Figure 4.6. Free cash flow, 2016–2025](../figures/fig06_free_cash_flow.png)
 
-## Cost-volume-profit: how much room for error?
+## Cost structure: where each euro goes
 
-In my Managerial Accounting coursework I used cost-volume-profit (CVP) analysis to ask whether Spotify's first profitable year, 2024, was sustainable. Updating that analysis for 2025 shows how much the business has strengthened. As before, cost of revenue (mostly royalties, which are a percentage of revenue) is treated as variable, and operating expenses are treated as fixed. This is a simplification, since some marketing varies with sales, but it captures the structure of the business (Brewer et al., 2025).
+In my Managerial Accounting coursework I asked whether Spotify's first profitable year, 2024, was sustainable. A simple way to answer is to show each cost as cents of every euro of revenue and compare the two profitable years (Table 4.4).
 
-*Table 4.4. CVP comparison, 2024 and 2025 (€ millions)*
+*Table 4.4. Cents of each euro of revenue, 2024 and 2025*
 
 | Measure | 2024 | 2025 | Change |
 |---|---|---|---|
-| Revenue | 15,673 | 17,186 | +9.7% |
-| Variable costs (cost of revenue) | 10,949 | 11,690 | +6.8% |
-| Contribution margin | 4,724 | 5,496 | +16.3% |
-| Contribution margin ratio | 30.1% | 32.0% | +1.8 pts |
-| Fixed costs (operating expenses) | 3,359 | 3,298 | −1.8% |
-| Operating income | 1,365 | 2,198 | +61.0% |
-| Break-even revenue | 11,144 | 10,313 | −7.5% |
-| Margin of safety | 28.9% | 40.0% | +11.1 pts |
-| Degree of operating leverage | 3.46 | 2.50 | −0.96 |
+| Revenue (€ millions) | 15,673 | 17,186 | +9.7% |
+| Cost of revenue (mostly royalties) | 69.9¢ | 68.0¢ | −1.9¢ |
+| Research and development | 9.5¢ | 8.1¢ | −1.4¢ |
+| Sales and marketing | 8.9¢ | 8.3¢ | −0.6¢ |
+| General and administrative | 3.1¢ | 2.8¢ | −0.3¢ |
+| **Operating profit** | **8.7¢** | **12.8¢** | **+4.1¢** |
 
 *Source: author's calculations from Spotify Form 20-F filings.*
 
-![Figure 4.7. Cost-volume-profit graph, 2025](../figures/fig10_cvp_2025.png)
+![Figure 4.7. Where each euro of revenue went, 2025](../figures/fig10_cost_split_2025.png)
 
-Two findings matter for strategy. First, the business is now far safer: revenue could fall 40% before Spotify returned to an operating loss, compared with 29% a year earlier. Spotify can afford to take a measured risk on a new product. Second, operating leverage has fallen from 3.46 to 2.50. Each 10% of revenue growth now adds about 25% to operating income rather than 35%. The easy gains from spreading fixed costs over more revenue are shrinking. **Future profit growth must come increasingly from a higher contribution margin, that is, from revenue that carries lower royalty costs or from customers who pay more for the same delivery cost.** That is the financial case for looking beyond the base subscription.
+Two findings matter for strategy. First, most of the jump in profit came from operating expenses: in euros they fell 1.8% while revenue rose 9.7%, so they dropped from 21.5 to 19.2 cents of each euro. That cannot repeat forever. Research and development has already fallen from 13.0 cents in 2023 to 8.1 cents. Second, royalties take about two-thirds of every euro and grow with revenue, so selling more of the same subscription barely changes the margin. **Future profit growth must come increasingly from revenue that keeps more than 32 cents of each euro after royalties, that is, from products where rights holders take a smaller share or customers pay more for the same delivery cost.** That is the financial case for looking beyond the base subscription. With €2.2 billion of operating profit in 2025, Spotify can also afford a new product's launch-year loss.
 
 ## Summary of the diagnosis
 
-Spotify's turnaround is real, cash-backed, and well cushioned. But it was built mostly on one-time cost discipline and on price increases in its richest markets. The next phase of margin growth must come from the contribution margin itself. The options in Chapter 7 are judged on exactly that: how much contribution they add, how durable it is, and what it costs in customer goodwill.
+Spotify's turnaround is real, cash-backed, and well cushioned. But it was built mostly on one-time cost discipline and on price increases in its richest markets. The next phase of margin growth must come from revenue that keeps more of each euro after royalties. The options in Chapter 7 are judged on exactly that: how much profit they add, how durable it is, and what it costs in customer goodwill.
 
 \newpage
+
 # Customer and Market Analytics
 
 Marketing begins with customers, not products (Iacobucci, 2021). This chapter asks how Spotify's users behave, how sensitive they are to price, and whether some of them would pay meaningfully more.
@@ -432,7 +433,7 @@ For twelve years, the US Premium price did not change. Then it rose three times 
 
 ![Figure 5.2. Spotify US Premium Individual price history](../figures/fig09_price_history.png)
 
-Spotify does not publish price elasticity, but its results allow a rough test. If demand were elastic, each US increase should have been followed by a visible drop in subscriber growth. Table 5.1 shows what happened.
+Spotify does not publish how many subscribers leave after a price rise, but its results allow a rough test. If many listeners were put off by higher prices, each US increase should have been followed by a visible drop in subscriber growth. Table 5.1 shows what happened.
 
 *Table 5.1. Subscriber additions after US price increases*
 
@@ -444,13 +445,13 @@ Spotify does not publish price elasticity, but its results allow a rough test. I
 
 *Sources: Spotify quarterly shareholder releases; SoundGuys (2026).*
 
-This is not a controlled experiment. Global net additions include dozens of markets where prices did not change, and Q1 is a seasonally weak quarter. Still, the evidence is consistent: subscriber growth stayed close to 10% a year while ARPU recovered from €4.21 in 2021 to €4.63 in 2025 (Figure 5.3). That points to a low short-run price elasticity, which I estimate at roughly −0.1 to −0.3 for the first increase in a market. In Marketing Management I argued that Spotify's demand is inelastic for three textbook reasons: switching costs are high, the price is a small share of a household budget, and the company offers cheaper plans (Student, Duo, Family, and the free tier) that keep price-sensitive users from leaving entirely (Iacobucci, 2021).
+This is not a controlled experiment. Global net additions include dozens of markets where prices did not change, and Q1 is a seasonally weak quarter. Still, the evidence is consistent: subscriber growth stayed close to 10% a year while ARPU recovered from €4.21 in 2021 to €4.63 in 2025 (Figure 5.3). That suggests few subscribers leave after a first increase in a market: I estimate roughly 1 to 2 in 100 for an 8% rise. In Marketing Management I argued that Spotify's subscribers are slow to leave for three textbook reasons: switching costs are high, the price is a small share of a household budget, and the company offers cheaper plans (Student, Duo, Family, and the free tier) that keep price-sensitive users from leaving entirely (Iacobucci, 2021).
 
 ![Figure 5.3. Implied Premium ARPU and subscriber growth, 2019–2025](../figures/fig11_arpu_subs.png)
 
 *Note on method: ARPU is calculated as Premium revenue divided by the average of opening and closing subscribers, divided by 12. For 2025, this produces €4.63, exactly the figure Spotify reports, which confirms that the method is reliable for earlier years.*
 
-The more important question is whether elasticity stays low. Two pieces of evidence suggest it will not. First, Li et al. (2025) found that perceived fair pricing is among the strongest drivers of satisfaction, which in turn drives continued use. Each increase that customers see as unjustified uses up part of that goodwill. Second, Spotify's price premium over Apple and YouTube is now visible to anyone comparing services. In the model in Chapter 8, I therefore assume that a *second* extra increase meets "fairness fatigue," with elasticity doubling from −0.25 to −0.50, and I test values as high as −1.4.
+The more important question is whether subscribers stay this tolerant. Two pieces of evidence suggest it will not. First, Li et al. (2025) found that perceived fair pricing is among the strongest drivers of satisfaction, which in turn drives continued use. Each increase that customers see as unjustified uses up part of that goodwill. Second, Spotify's price premium over Apple and YouTube is now visible to anyone comparing services. In the model in Chapter 8, I therefore assume that a *second* extra increase meets "fairness fatigue": 4 in 100 subscribers leave after it, twice the 2 in 100 after the first, and the bad case tests 11 in 100.
 
 ## Segmentation: one price, very different listeners
 
@@ -490,38 +491,31 @@ A positioning statement for the recommended product would read:
 
 > *For music fans who want to be closer to the artists they love, Spotify Encore is the Premium add-on that turns listening into access: priority tickets, exclusive artist content, and licensed creative tools. Unlike other streaming services, only Spotify can recognize an artist's real fans from how they actually listen.*
 
-## Customer lifetime value
+## What a subscriber is worth over three years
 
-Customer lifetime value (CLV) measures what a customer is worth over their whole relationship with a firm, after accounting for the chance that they leave and for the time value of money. I used the same formula as in my Marketing coursework (Iacobucci, 2021; Gupta et al., 2004):
+To compare a standard subscriber with one who buys the add-on, I count the gross profit each brings over three years, after allowing for the chance that they cancel. I treat a euro next year the same as a euro today, to keep the arithmetic simple.
 
-::: {.formula}
-CLV = *m* × *r* ÷ (1 + *d* − *r*)
-:::
+*Table 5.3. Gross profit from a standard subscriber and a superfan add-on subscriber*
 
-where *m* is annual gross profit per customer, *r* is the annual retention rate, and *d* is the discount rate.
-
-*Table 5.3. CLV of a standard subscriber and a superfan add-on subscriber*
-
-| Input | Standard Premium | Premium + superfan add-on | Basis |
+| | Standard Premium | Premium + superfan add-on | Basis |
 |---|---|---|---|
 | Monthly revenue | €4.63 | €9.62 (€4.63 + €4.99) | Spotify 2025 ARPU; add-on price assumption |
-| Gross margin | 34.9% | 34.9% on base; 40% on add-on | Q2 2026 Premium margin; add-on after 60% rights and delivery cost |
-| Annual gross profit (*m*) | €19.39 | €43.34 | Calculated |
-| Monthly churn | 2.0% | 1.0% | Antenna benchmark; engaged users churn less |
-| Annual retention (*r*) | 78.5% | 88.6% | (1 − monthly churn)^12 |
-| Discount rate (*d*) | 9.5% | 9.5% | Cost of capital (Chapter 8) |
-| Lifetime multiplier | 2.53 | 4.25 | *r* / (1 + *d* − *r*) |
-| **Customer lifetime value** | **€49** | **€184** | |
+| Share kept as gross profit | 34.9% | 34.9% on base; 40% on add-on | Q2 2026 Premium margin; add-on after 60% rights and delivery cost |
+| Gross profit a year | €19.39 | €43.34 | Monthly revenue × 12 × share kept |
+| Subscribers who cancel each month | 2 in 100 | 1 in 100 | Antenna benchmark; engaged users cancel less |
+| Still subscribed a year later | 78.5% | 88.6% | 98 (or 99) in 100 stay each month, twelve months in a row |
+| **Gross profit over three years** | **€47** | **€116** | Year 1 in full, then years 2 and 3 × the share still subscribed |
 
 *Sources: Spotify Technology S.A. (2026a, 2026b); churn benchmark from Antenna as reported by Mezha (2024); author's calculations.*
 
-![Figure 5.5. Lifetime value of a standard subscriber versus a superfan add-on subscriber](../figures/fig15_clv.png)
+![Figure 5.5. Gross profit over three years: standard subscriber versus superfan add-on subscriber](../figures/fig15_subscriber_value.png)
 
-A superfan on the add-on is worth about 3.8 times a standard subscriber. A little more than half of that difference comes from the higher price; the rest comes from better retention. As in my earlier CLV analysis of an online retailer, the result is most sensitive to the retention rate: raising retention from 78.5% to 88.6% increases the lifetime multiplier by about two-thirds. Keeping engaged customers is worth more than finding new ones, and a product that deepens their engagement pays twice.
+Over three years, a subscriber on the add-on brings about 2.5 times the gross profit of a standard subscriber. Most of the difference comes from the higher price; the rest comes from staying longer, and that part grows the longer a subscriber is counted. As in my earlier customer-value analysis of an online retailer, keeping engaged customers is worth more than finding new ones, and a product that deepens their engagement pays twice.
 
-The CLV analysis does not prove that superfans will buy the add-on. It shows that *if* even a modest share of them do, each one is worth far more than a new standard subscriber, and that a strategy built around them should be judged on retention as well as revenue.
+This does not prove that superfans will buy the add-on. It shows that *if* even a modest share of them do, each one is worth far more than a new standard subscriber, and that a strategy built around them should be judged on retention as well as revenue.
 
 \newpage
+
 # Forces That Will Shape the Next Five Years
 
 Four developments could change the economics of streaming during the planning period. Each one affects the options differently, so they are examined before the options are designed.
@@ -573,6 +567,7 @@ Regulation is moving in Spotify's favor on distribution. The EU Digital Markets 
 | Price-transparency rules | Negative | Manageable with clear terms | Neutral | Manageable |
 
 \newpage
+
 # Strategic Options
 
 Four options emerged from the analysis. They map to the four ways Spotify can grow profit: charge more for what it already sells (A), sell something new to its best customers (B), earn more from free users (C), or add new kinds of content (D). Each is defined precisely enough to be modeled, and each is compared with the same **base case**.
@@ -591,7 +586,7 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 | ARPU drift | +3% a year | Inflation-level price increases and mix, already in the base |
 | Ad-supported revenue, 2026 | €1.85B, then +4% a year | Recent trend after reclassification |
 | Gross margin | 33.0% in 2026, +0.5 points a year | Continuation of recent improvement |
-| Operating expenses | 18.6% of revenue in 2026, −0.4 points a year | Continued operating leverage |
+| Operating expenses | 18.6% of revenue in 2026, −0.4 points a year | Operating costs keep growing more slowly than revenue |
 
 *Table 7.2. Base-case forecast (€ millions)*
 
@@ -613,16 +608,16 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 
 **Why it is attractive.** Price increases are the fastest and cheapest way to raise profit. They require no new product, no partner negotiation, and little investment. The evidence in Chapter 5 shows that past increases cost Spotify very few subscribers.
 
-**Why it is risky.** Each increase uses up some of the goodwill that keeps elasticity low. Spotify is already the most expensive major service in the US. Labels share automatically in the extra revenue through percentage royalties, so only about 35% of each additional euro reaches gross profit.
+**Why it is risky.** Each increase uses up some of the goodwill that keeps subscribers from leaving. Spotify already shares the highest price among major US services. Labels share automatically in the extra revenue through percentage royalties, so only about 35% of each additional euro reaches gross profit.
 
 *Table 7.3. Option A assumptions*
 
-| Assumption | Value | Range tested |
+| Assumption | Expected | Bad case to good case |
 |---|---|---|
 | Size of each extra increase | 8% | Fixed |
-| Elasticity, first increase (2027) | −0.25 | −0.10 to −0.60 |
-| Elasticity, second increase (2029) | −0.50 | −0.20 to −1.40 |
-| Variable cost on extra revenue (royalties) | 65% | 62% to 72% |
+| Subscribers who leave after the first increase (2027) | 2% | 4.8% to 0.8% |
+| Subscribers who leave after the second increase (2029) | 4% | 11.2% to 1.6% |
+| Share of extra revenue paid out (royalties) | 65% | 72% to 62% |
 | Extra annual cost (communications, support) | €15M | — |
 
 ## Option B: Superfan add-on ("Spotify Encore")
@@ -644,11 +639,13 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 | Assumption | 2027 | 2028 | 2029 | 2030 | 2031 | Basis |
 |---|---|---|---|---|---|---|
 | Share of subscribers in launch markets | 35% | 60% | 75% | 85% | 90% | Phased rollout (Chapter 10) |
-| Attach rate among eligible subscribers | 4% | 8% | 11% | 13% | 14% | Below Tencent SVIP (~16% after 3 years) and Goldman's 20% superfan share |
+| Attach rate among eligible subscribers | 4% | 8% | 11% | 13% | 14% | Below Tencent SVIP (~16% of paying users at end-2025) and Goldman's 20% superfan share |
 | Average add-on price | €4.99 / month | | | | | US $5.99; lower elsewhere |
 | Rights-holder share + delivery cost | 60% of add-on revenue | | | | | ~50% to rights holders, ~10% for perks and delivery |
 | Fixed cost | €180M | €110M | €110M | €110M | €110M | Build, marketing, partner operations |
 | Retention gain | Add-on users' annual churn falls by 11 points | | | | | Engaged users churn about half as often |
+
+The bad and good cases in Chapter 8 test adoption at 35% and 150% of this path, an average price of €3.99 and €5.99, a rights-holder and delivery share of 72% and 55%, and fixed costs 60% higher and 20% lower.
 
 ## Option C: Ad-led growth
 
@@ -660,11 +657,11 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 
 *Table 7.5. Option C assumptions*
 
-| Assumption | Value | Range tested |
+| Assumption | Expected | Bad case to good case |
 |---|---|---|
 | Extra ad-revenue growth per year | +6 points | 0 to +10 points |
-| Variable cost on extra ad revenue | 70% | 65% to 78% |
-| Annual investment | €150M | €120M to €200M |
+| Share of extra ad revenue paid out | 70% | 78% to 65% |
+| Annual investment | €150M | €200M to €120M |
 
 ## Option D: Platform verticals
 
@@ -676,12 +673,12 @@ The base case assumes Spotify continues on its current path. It is not a "do not
 
 *Table 7.6. Option D assumptions*
 
-| Assumption | Value | Range tested |
+| Assumption | Expected | Bad case to good case |
 |---|---|---|
 | Incremental revenue in 2027 | €250M | €150M to €350M |
 | Annual revenue growth | 40% | 20% to 60% |
-| Variable cost (publisher and creator share) | 50% | 45% to 60% |
-| Annual fixed content and technology cost | €220M | €180M to €280M |
+| Share paid to publishers and creators | 50% | 60% to 45% |
+| Annual fixed content and technology cost | €220M | €280M to €180M |
 
 ## Options considered and rejected
 
@@ -691,100 +688,115 @@ Two other ideas were considered and rejected before modeling:
 - **Further deep cost cuts.** Research and development is already at a ten-year low as a share of revenue. A further cut would save money in the short run but weaken the personalization that keeps users loyal.
 
 \newpage
+
 # Financial Evaluation
 
-This chapter puts a value on each option. It uses capital budgeting from Managerial Accounting, discounted cash flow from Managerial Finance, expected-value reasoning from Managerial Economics, and simulation and sensitivity analysis from Business Analytics.
+This chapter puts a money value on each option. It uses relevant-cost thinking from Managerial Accounting, the range of possible outcomes from Managerial Economics, and scenario and what-if analysis from Business Analytics. All of it is arithmetic that can be checked in the Excel workbook published with this report.
 
 ## Method
 
-For each option, the model calculates the *incremental* revenue and operating income compared with the base case for each year from 2027 to 2031. Incremental operating income is taxed at 21% and discounted to 2026 at Spotify's estimated cost of capital of 9.5%. That rate reflects a risk-free rate of about 4.2%, a beta of about 1.2, and an equity risk premium of 4.5%, with no meaningful debt. The result is the net present value (NPV) of each option. Following Brewer et al. (2025), only cash flows that differ between alternatives are counted; costs that occur under every option, such as the existing Premium product, are ignored.
+For each option, the model calculates the *extra* revenue and *extra* operating profit compared with the base case for each year from 2027 to 2031, then adds up the five years. Following Brewer et al. (2025), only revenue and costs that differ between alternatives are counted; costs that occur under every option, such as the existing Premium product, are ignored. To keep the comparison simple, a euro earned in 2031 counts the same as a euro earned in 2027, and all figures are before tax.
 
-The five-year horizon deliberately excludes any value after 2031. This is conservative and treats all options equally, but it penalizes options that are still growing in 2031. A second view that includes a terminal value is shown later in the chapter.
+The five-year window leaves out anything after 2031. That treats all options equally, but it is hard on options that are still growing in 2031, so each option's profit in 2031 is reported alongside its total.
 
-## Incremental profit by option
+## Extra profit by option
 
-*Table 8.1. Incremental revenue and operating income versus the base case (€ millions)*
+*Table 8.1. Extra revenue and operating profit versus the base case (€ millions)*
 
 | Option | | 2027 | 2028 | 2029 | 2030 | 2031 | 5-year total |
 |---|---|---|---|---|---|---|---|
 | A. Price-led | Revenue | 1,136 | 1,246 | 2,263 | 2,453 | 2,647 | 9,745 |
-| | Operating income | 383 | 421 | 777 | 844 | 911 | 3,336 |
+| | Operating profit | 383 | 421 | 777 | 844 | 911 | 3,336 |
 | B. Superfan add-on | Revenue | 272 | 991 | 1,802 | 2,540 | 3,034 | 8,639 |
-| | Operating income | −61 | 326 | 684 | 1,013 | 1,235 | 3,197 |
+| | Operating profit | −61 | 326 | 684 | 1,013 | 1,235 | 3,197 |
 | C. Ad-led | Revenue | 115 | 247 | 398 | 568 | 761 | 2,089 |
-| | Operating income | −115 | −76 | −31 | 20 | 78 | −123 |
+| | Operating profit | −115 | −76 | −31 | 20 | 78 | −123 |
 | D. Platform verticals | Revenue | 250 | 350 | 490 | 686 | 960 | 2,736 |
-| | Operating income | −95 | −45 | 25 | 123 | 260 | 268 |
+| | Operating profit | −95 | −45 | 25 | 123 | 260 | 268 |
 
 *Source: author's model.*
 
-![Figure 8.1. Incremental operating income by option, 2027–2031](../figures/fig17_option_profit_paths.png)
+![Figure 8.1. Extra operating profit by option, 2027–2031](../figures/fig17_option_profit_paths.png)
 
 The shapes of the four profit paths tell different stories (Figure 8.1). **Option A** delivers profit immediately but levels off: after the second increase in 2029, there is nothing left to add except the base-case drift, and the subscriber losses compound. By 2031, the price-led path has about 24 million fewer subscribers than the base case, 6% of the base. **Option B** starts with a small loss in its launch year, crosses into profit in 2028, and overtakes Option A in 2030. In 2031 it is still growing by more than €200 million a year. **Options C and D** take years to turn positive under realistic assumptions.
 
-*Table 8.2. Summary of financial results*
+*Table 8.2. Summary of financial results (expected case)*
 
 | | A. Price-led | B. Superfan add-on | C. Ad-led | D. Platform verticals |
 |---|---|---|---|---|
-| NPV 2027–2031 (base case) | €1,942M | €1,759M | −€101M | €115M |
-| Incremental operating income in 2029 | €777M | €684M | −€31M | €25M |
-| Incremental operating income in 2031 | €911M | €1,235M | €78M | €260M |
-| Year cumulative profit turns positive | 2027 | 2028 | Not by 2031 | 2030 |
-| NPV including terminal value (2% growth after 2031) | €8.2B | €10.2B | €0.4B | €1.9B |
+| Extra operating profit, 2027–2031 total | €3,336M | €3,197M | −€123M | €268M |
+| Extra operating profit in 2029 | €777M | €684M | −€31M | €25M |
+| Extra operating profit in 2031 | €911M | €1,235M | €78M | €260M |
+| Year the running total turns positive | 2027 | 2028 | Not by 2031 | 2030 |
 | Subscribers lost vs base by 2031 | 24M | None (retention gain) | None | None |
 
 *Source: author's model.*
 
-On the five-year view, Option A has the highest NPV, about €180 million ahead of Option B. On the longer view, which assumes each option's 2031 profit continues, Option B is worth about €2 billion more. The choice between A and B therefore depends on how much weight one places on value beyond 2031, and on how confident one is in the assumptions behind each option. The next two sections test that confidence.
+Over five years, Option A adds about €140 million more profit than Option B, a difference of about 4%. But B earns more than A every year from 2030, and by 2031 it is ahead by more than €300 million a year and still growing. The choice between A and B therefore depends on how much weight one places on the years after 2031, and on how confident one is in the assumptions behind each option. The next two sections test that confidence.
 
-## Monte Carlo simulation
+## Bad, expected and good cases
 
-A single NPV hides uncertainty. Froeb (2023) argues that decisions under uncertainty should be judged by their expected value and the range of outcomes, not by a single "best guess." In the BVB case from my Economics coursework, a project with a higher projected profit lost to one with a higher expected profit once the probabilities of success were included. I applied the same logic with a Monte Carlo simulation: for each option, the model was run 10,000 times, drawing each uncertain input from a triangular distribution (minimum, most likely, maximum) shown in Chapter 7 and Appendix B.
+A single forecast hides uncertainty. Froeb (2023) argues that decisions under uncertainty should be judged by the range of outcomes, not by a single "best guess." In the BVB case from my Economics coursework, a project with a higher projected profit lost to one with a better chance of success. I applied the same idea with three cases for each option. In the *bad case*, every uncertain input takes its worst value at the same time; in the *good case*, every input takes its best value. The ranges are in Chapter 7 and Appendix B. The bad case is deliberately harsh, because it is unlikely that everything goes wrong at once.
 
-*Table 8.3. Monte Carlo results, 10,000 runs per option (NPV, € millions)*
+*Table 8.3. Five-year extra operating profit by case (€ millions)*
 
 | | A. Price-led | B. Superfan add-on | C. Ad-led | D. Platform verticals |
 |---|---|---|---|---|
-| Mean | 1,468 | 1,496 | −170 | 75 |
-| 5th percentile (bad case) | 782 | 661 | −397 | −208 |
-| Median | 1,488 | 1,489 | −168 | 62 |
-| 95th percentile (good case) | 2,095 | 2,379 | 54 | 402 |
-| Standard deviation | 397 | 524 | 136 | 187 |
-| Probability NPV > 0 | 100% | 100% | 11% | 63% |
+| Bad case | −49 | −188 | −1,000 | −954 |
+| Expected | 3,336 | 3,197 | −123 | 268 |
+| Good case | 5,013 | 7,047 | 688 | 2,143 |
+| Spread (good minus bad) | 5,062 | 7,235 | 1,688 | 3,097 |
 
-*Source: author's model, random seed 2026.*
+*Source: author's model.*
 
-![Figure 8.2. Monte Carlo NPV by option](../figures/fig16_option_npv.png)
-
-![Figure 8.3. Distribution of simulated NPVs](../figures/fig18_monte_carlo.png)
+![Figure 8.2. Five-year extra profit by option: bad, expected and good cases](../figures/fig16_option_scenarios.png)
 
 Three findings stand out.
 
-1. **Once uncertainty is included, A and B are effectively tied.** Option A's mean NPV falls from €1,942 million to €1,468 million because the elasticity risk is lopsided: a second price increase can do much more harm than good, but it cannot do much more good than expected. Option B's mean (€1,496 million) is slightly higher. In a direct comparison of the simulated outcomes, B beats A 51% of the time.
-2. **B has more upside and a slightly worse bad case.** B's range is wider, mainly because adoption is genuinely uncertain. But even its 5th-percentile outcome (€661 million) is solidly positive.
-3. **C fails and D is marginal.** The ad-led option loses money in 89% of simulations: the extra revenue carries a 70% variable cost and cannot cover a €150 million annual investment. The platform-verticals option has a 63% chance of positive value over five years, a reasonable pilot but not a lead strategy.
+1. **A and B are close on money.** Their expected totals differ by about 4%, and both lose a little money only if everything goes wrong at once.
+2. **B has much more upside and a slightly worse bad case.** In the good case B adds €7.0 billion against A's €5.0 billion, mainly because adoption is genuinely uncertain. In the bad case both land just below zero: −€188 million for B and −€49 million for A.
+3. **C fails and D is marginal.** The ad-led option loses money even in the expected case: the extra revenue carries a 70% cost and cannot cover a €150 million annual investment. The platform-verticals option makes a small profit in the expected case but loses almost €1 billion in the bad case, a reasonable pilot but not a lead strategy.
 
-## Sensitivity: what drives the superfan add-on's value?
+## What if one input changes?
 
-A tornado chart shows how much the NPV changes when each input moves from a pessimistic to an optimistic value, holding the others constant (Figure 8.4).
+The cases above move every input together. A what-if table moves one input at a time to its bad or good value, keeps the others at their expected values, and shows which input matters most for the add-on (Table 8.4 and Figure 8.3).
 
-![Figure 8.4. Sensitivity of Option B's NPV to key inputs](../figures/fig19_tornado.png)
+*Table 8.4. Option B five-year extra operating profit when one input changes (€ millions)*
 
-**Adoption dominates.** If the attach rate is half of plan, NPV falls to €687 million; if it is 50% higher, NPV rises to €2.83 billion. Price and the rights-holder share matter about half as much, and fixed cost and the discount rate matter little. This tells management where to spend its effort before launch: on getting adoption right through research, perk design, and testing, and on negotiating a rights-holder share near 50%.
+| Input changed | Bad value | Five-year profit | Good value | Five-year profit |
+|---|---|---|---|---|
+| Adoption | 35% of plan | 716 | 150% of plan | 5,106 |
+| Rights-holder and delivery share | 72% | 2,161 | 55% | 3,629 |
+| Add-on price | €3.99 | 2,505 | €5.99 | 3,890 |
+| Fixed cost | 60% higher | 2,825 | 20% lower | 3,321 |
 
-**Break-even adoption.** Solving for the attach rate at which NPV equals zero gives **18% of plan**. In 2029, that is about 2% of eligible subscribers, or roughly 5 million people. For comparison, Tencent Music's SVIP reached about 16% of its paying users within three years, and Luminate estimates that 20% of US listeners are superfans. The add-on would have to fail badly to destroy value.
+*Expected case: €3,197 million. Source: author's model.*
+
+![Figure 8.3. What if one input changes? Superfan add-on](../figures/fig19_what_if.png)
+
+**Adoption dominates.** If adoption is 35% of plan, five-year profit falls to €716 million; if it is 50% higher, profit rises to €5.1 billion. The rights-holder share and the price matter about a third as much, and fixed cost matters little. This tells management where to spend its effort before launch: on getting adoption right through research, perk design, and testing, and on negotiating a rights-holder share near 50%.
+
+**How low can adoption go?** Table 8.5 repeats the calculation at lower adoption levels. The add-on still adds profit over five years at a fifth of plan (€143 million) and loses money at a tenth (−€238 million). A fifth of plan is about 2% of eligible subscribers in 2029, or roughly 6 million people. For comparison, Tencent Music's SVIP held about 16% of its paying users at the end of 2025, and Luminate estimates that 20% of US listeners are superfans. The add-on would have to fail badly to lose money.
+
+*Table 8.5. Option B five-year extra operating profit at different adoption levels*
+
+| Adoption, share of plan | 10% | 20% | 25% | 50% | 75% | 100% | 150% |
+|---|---|---|---|---|---|---|---|
+| Five-year extra profit (€ millions) | −238 | 143 | 334 | 1,289 | 2,243 | 3,197 | 5,106 |
+
+*Source: author's model.*
 
 ## Adoption path
 
-![Figure 8.5. Superfan add-on adoption path](../figures/fig25_superfan_adoption.png)
+![Figure 8.4. Superfan add-on adoption path](../figures/fig25_superfan_adoption.png)
 
 Under the base assumptions, the add-on reaches about 30 million subscribers in 2029 (8.2% of Premium subscribers) and 51 million in 2031 (12.6%). Both are below Tencent's benchmark and well below the share of listeners who already qualify as superfans. Diffusion theory supports a gradual curve: the first adopters will be the most engaged fans, who also influence others (Rogers, 2003). In my Marketing coursework I found that products whose benefits are private and slow to appear struggle with "observability"; the add-on avoids that problem because its main benefit, getting a concert ticket, is visible and shareable.
 
 ## Effect on Spotify's overall profit
 
-![Figure 8.6. Operating income under the base case, price-led path, and recommended path](../figures/fig21_plan_paths.png)
+![Figure 8.5. Operating income under the base case, price-led path, and recommended path](../figures/fig21_plan_paths.png)
 
-*Table 8.4. Company-level operating results by path*
+*Table 8.6. Company-level operating results by path*
 
 | | 2026E | 2027E | 2028E | 2029E | 2030E | 2031E |
 |---|---|---|---|---|---|---|
@@ -799,24 +811,17 @@ Under the base assumptions, the add-on reaches about 30 million subscribers in 2
 
 The recommended path costs about 0.5 points of operating margin in its launch year, 2027, matches the price-led path in 2029 at 18.5%, and finishes 2031 at 20.9%, compared with 20.2% for price-led and 18.9% for the base case.
 
-## Valuation cross-check: what does the market already expect?
-
-A strategy should be judged against the expectations already built into the share price. A discounted cash flow (DCF) valuation helps here. Starting from twelve-month free cash flow of €3.3 billion, I assumed free cash flow grows 16%, 14%, 12%, 10%, and 8% over the next five years, then 3% a year forever, discounted at 9.5%. Adding €9.4 billion of cash and short-term investments gives an equity value of about **€86 billion, or US$99 billion**, about 5% below Spotify's market value of US$105 billion in late September 2026 (Simply Wall St, 2026).
-
-![Figure 8.7. DCF equity value under different discount and growth rates](../figures/fig22_dcf_sensitivity.png)
-
-The sensitivity grid (Figure 8.7) shows that the valuation ranges from US$80 billion to US$135 billion depending on the discount rate and long-term growth. More useful is a *reverse* DCF: solving for the constant growth rate that would justify today's price. **The market price implies free cash flow growth of about 13.7% a year for five years.** That is close to what the base case already delivers: base-case operating income grows about 16% a year from 2026 to 2029. In other words, investors are already paying for the base case. The base case alone leaves no margin for error, and a credible new profit engine is what would make the current valuation safe. Note also that about 76% of the DCF value comes from the years after 2031, which is another reason to give weight to an option that is still growing at the end of the forecast.
-
 ## Conclusion of the financial evaluation
 
-On money alone, Options A and B are close. A wins the five-year spreadsheet narrowly; B wins once uncertainty is included and wins clearly on value beyond 2031. C should not be pursued as a major investment, and D is a reasonable small pilot. Because the financial results do not separate A and B decisively, the choice depends on the non-financial criteria, which are evaluated in the next chapter.
+On money alone, Options A and B are close. A adds slightly more over five years; B has more upside, earns more each year from 2030, and is still growing in 2031. C should not be pursued as a major investment, and D is a reasonable small pilot. Because the financial results do not separate A and B decisively, the choice depends on the non-financial criteria, which are evaluated in the next chapter.
 
 \newpage
+
 # The Decision
 
 ## Weighted decision matrix
 
-A weighted decision matrix makes trade-offs explicit. Each option is scored from 1 (poor) to 5 (strong) on the six criteria set in Chapter 1, and each score is multiplied by the criterion's weight. The financial score is calculated directly from the Monte Carlo mean NPV, scaled so that the best option scores 5 and the worst scores 1. The other scores are my judgments, explained below so that a reader can disagree with a specific score rather than with the whole result.
+A weighted decision matrix makes trade-offs explicit. Each option is scored from 1 (poor) to 5 (strong) on the six criteria set in Chapter 1, and each score is multiplied by the criterion's weight. The financial score is calculated directly from each option's expected five-year extra profit, scaled so that the best option scores 5 and the worst scores 1. The other scores are my judgments, explained below so that a reader can disagree with a specific score rather than with the whole result.
 
 ![Figure 9.1. Weighted decision matrix](../figures/fig20_decision_matrix.png)
 
@@ -824,15 +829,15 @@ A weighted decision matrix makes trade-offs explicit. Each option is scored from
 
 | Criterion | Weight | A. Price-led | B. Superfan add-on | C. Ad-led | D. Platform verticals |
 |---|---|---|---|---|---|
-| Financial value (risk-adjusted NPV) | 25% | 4.9 | 5.0 | 1.0 | 1.6 |
+| Financial value (expected five-year profit) | 25% | 5.0 | 4.8 | 1.0 | 1.5 |
 | Margin quality and durability | 15% | 2 | 4 | 3 | 4 |
 | Listener trust and price fairness | 15% | 1 | 4 | 4 | 4 |
 | Artist and rights-holder alignment | 15% | 3 | 5 | 2 | 3 |
 | Execution risk (5 = lowest risk) | 10% | 5 | 3 | 2 | 2 |
 | Competitive differentiation | 20% | 1 | 5 | 3 | 4 |
-| **Weighted score** | **100%** | **2.83** | **4.50** | **2.40** | **3.05** |
+| **Weighted score** | **100%** | **2.85** | **4.45** | **2.40** | **3.02** |
 
-**Margin quality.** Price-led profit is real but finite; it cannot be repeated indefinitely, and each round raises the risk of the next (2). The add-on creates a new, recurring revenue stream with a 40% contribution margin, higher than the 35% on base Premium revenue (4). Advertising has low margins (3). Non-music content carries lower royalties and could lift gross margin over time (4).
+**Margin quality.** Price-led profit is real but finite; it cannot be repeated indefinitely, and each round raises the risk of the next (2). The add-on creates a new, recurring revenue stream that keeps about 40 cents of each euro after rights holders and delivery, more than the 35 cents on base Premium revenue (4). Advertising has low margins (3). Non-music content carries lower royalties and could lift gross margin over time (4).
 
 **Listener trust.** Two extra increases on top of the base drift would take the US price toward $15, while competitors sit at $10.99. This directly attacks the perceived fairness that Li et al. (2025) identify as a key driver of satisfaction (1). The add-on is optional, so no one pays more unless they choose to; it scores 4 rather than 5 because a badly designed bundle could look like features taken away from regular Premium. C and D do not change what existing customers pay (4 each).
 
@@ -842,7 +847,9 @@ A weighted decision matrix makes trade-offs explicit. Each option is scored from
 
 **Differentiation.** Rivals can raise their prices too, or simply choose not to, which makes Spotify's increase a competitive opening for them (1). The add-on is built on fan-identification data that rivals cannot copy (5). Ad technology is a race against Google, Meta, and Amazon (3). Verticals widen the product but face strong specialists (4).
 
-**Robustness of the result.** The add-on remains the highest-scoring option under any reasonable reweighting. Even if financial value were weighted at 50% and all other criteria scaled down proportionally, B would score 4.67 and A 3.52. For A to win, a decision-maker would have to give listener trust, artist alignment, and differentiation almost no weight at all.
+**Robustness of the result.** I re-scored the options under three other sets of weights (Figure 9.2). With equal weights on all six criteria, B scores 4.30 and A 2.83. With money at 50% and every other criterion at 10%, B scores 4.50 and A 3.70. Only when money is the *only* criterion does A come first, 5.0 against 4.8. For A to win, a decision-maker would have to give listener trust, artist alignment, and differentiation no weight at all.
+
+![Figure 9.2. Weighted score under four sets of weights](../figures/fig18_weight_check.png)
 
 ## Game theory: how will rivals respond?
 
@@ -866,7 +873,7 @@ The add-on's biggest risk is licensing. Bargaining power comes from each side's 
 - **Spotify's alternative** is to keep selling Premium without an add-on, an acceptable but limited outcome.
 - **Labels' alternative** is to wait for Apple, YouTube, or their own direct-to-fan platforms to build a superfan product. But none of those has Spotify's reach, and labels have said publicly that they want streaming services to monetize superfans.
 
-Both sides gain from agreement, which means there is a deal to be made. The question is how to split the gains. My model assumes rights holders receive about 50% of add-on revenue, somewhat less than their roughly two-thirds share of Premium revenue, because some perks (Spotify's ticket allocation, fan recognition, software tools) are created by Spotify, not by the labels. The sensitivity analysis shows that even at a 60% rights-holder share (70% total variable cost including delivery), the add-on's NPV remains €1.27 billion. Spotify can afford to be generous: a share that makes labels enthusiastic partners is worth more than a few points of margin.
+Both sides gain from agreement, which means there is a deal to be made. The question is how to split the gains. My model assumes rights holders receive about 50% of add-on revenue, somewhat less than their roughly two-thirds share of Premium revenue, because some perks (Spotify's ticket allocation, fan recognition, software tools) are created by Spotify, not by the labels. The what-if analysis in Chapter 8 shows that even at a 60% rights-holder share (70% of add-on revenue paid out, including delivery), the add-on still adds €2.33 billion of operating profit over five years. Spotify can afford to be generous: a share that makes labels enthusiastic partners is worth more than a few points of margin.
 
 ## Is this fair price discrimination?
 
@@ -884,9 +891,10 @@ Supporting decisions:
 
 **Why not do A and B together?** Because they compete for the same customers. Superfans are among the most engaged Premium subscribers. Raising their base price to about $15 and then asking them to pay another $6 would put the combined price above $20 and invite exactly the backlash that would reduce adoption of the add-on. Sequencing matters: build the new value first and then reconsider price.
 
-**What would change this recommendation?** I would switch to a price-led plan if (a) licensing negotiations fail by the first stage gate in mid-2027, or (b) pilot attach rates come in below 2% of eligible subscribers, the break-even level. Both are tested before any large commitment, which is the purpose of the stage gates in the next chapter.
+**What would change this recommendation?** I would switch to a price-led plan if (a) licensing negotiations fail by the first stage gate in mid-2027, or (b) pilot attach rates come in below 2% of eligible subscribers, about the level at which the add-on stops making money over five years. Both are tested before any large commitment, which is the purpose of the stage gates in the next chapter.
 
 \newpage
+
 # Implementation Plan
 
 A good strategy that is badly executed is worth less than an average strategy that is executed well. This chapter turns the recommendation into a project, using the project-management tools from Project Risk & Quality Management and the change-management lessons from Management Consulting.
@@ -955,8 +963,8 @@ Each phase ends with a go/no-go review. A stage gate is valuable only if its cri
 |---|---|---|---|
 | G1: Licensing | End Q2 2027 | Agreements with at least two majors and Merlin covering ≥70% of US streams; rights-holder share ≤55% | Delay pilot; if still unsigned by Q4 2027, switch to price-led plan |
 | G2: Build complete | End Q2 2027 | Perk catalog live for ≥200 artists; bot-detection false-positive rate <1% | Delay pilot by one quarter |
-| G3: Pilot | End Q3 2027 | Attach rate ≥3% of eligible pilot users; add-on monthly churn ≤2%; no rise in base Premium churn | Redesign bundle and re-test; stop if attach rate <2% (break-even) |
-| G4: Phase 2 | End Q1 2028 | Phase 1 attach rate ≥5% after 6 months; contribution margin ≥35% | Hold at Phase 1 markets; fix before expanding |
+| G3: Pilot | End Q3 2027 | Attach rate ≥3% of eligible pilot users; add-on monthly churn ≤2%; no rise in base Premium churn | Redesign bundle and re-test; stop if attach rate <2% (the level at which the add-on stops making money) |
+| G4: Phase 2 | End Q1 2028 | Phase 1 attach rate ≥5% after 6 months; add-on keeps ≥35% of its revenue after rights holders and delivery | Hold at Phase 1 markets; fix before expanding |
 | G5: Global | End Q3 2028 | Phase 2 KPIs on plan; artist partner satisfaction ≥70% | Expand selectively |
 
 ## Roles and responsibilities (RACI)
@@ -991,6 +999,7 @@ Newton (2019) argues that communication is the main tool of a consultant, becaus
 The most common reason new subscription tiers fail is not price but confusion about what customers get. The communications plan therefore uses one simple promise, *closer to the artists you love*, rather than a long list of features.
 
 \newpage
+
 # Risk and Quality Management
 
 ## Approach
@@ -1006,7 +1015,7 @@ The process follows the ISO 31000 cycle used in my coursework: establish context
 | ID | Risk (cause → event → consequence) | L | I | Score | Response | Owner | Residual |
 |---|---|---|---|---|---|---|---|
 | R1 | Labels seek a larger share → licensing delayed → launch slips and costs rise | 4 | 5 | **20** | *Mitigate:* open talks in Q4 2026; offer ~50% revenue share; sign Merlin and one major first to create momentum | Music Partnerships | 12 |
-| R2 | Perks seen as weak → attach rate below 2% → NPV turns negative | 3 | 5 | **15** | *Mitigate:* conjoint research; real-world perks (tickets) at launch; pilot gate G3 | GM, Encore | 8 |
+| R2 | Perks seen as weak → attach rate below 2% → five-year profit turns negative | 3 | 5 | **15** | *Mitigate:* conjoint research; real-world perks (tickets) at launch; pilot gate G3 | GM, Encore | 8 |
 | R3 | Bundle appears to remove Premium features → backlash and churn | 3 | 4 | **12** | *Avoid:* design rule 1 (nothing taken away); public feature guarantee | Product | 4 |
 | R4 | AI remix tools used without consent → artist backlash, legal claims | 3 | 4 | **12** | *Avoid/mitigate:* artist opt-in only; licensed models from the Oct 2025 partnership; takedown process | Legal & Trust | 6 |
 | R5 | Apple or YouTube launch cheaper superfan perks → slower adoption | 4 | 3 | **12** | *Mitigate:* exclusive artist launch partners; speed to market; data-based fan verification rivals lack | GM, Encore | 8 |
@@ -1046,6 +1055,7 @@ During the pilot and rollout, weekly attach and churn rates should be tracked on
 The final stage of the risk cycle, often skipped, is capturing what was learned (Edwards et al., 2024). After each stage gate, the team should record which assumptions held, which failed, and how the model should change. Because the financial model in this project is published as code and as a spreadsheet, those lessons can be fed directly back into updated forecasts, so the next decision starts from better evidence than this one.
 
 \newpage
+
 # KPIs, Measurement, and Experiment Design
 
 In my Business Intelligence coursework I argued that a forecast only has value if it changes an action. The same is true of a KPI: a number that no one acts on is just an expensive report. This chapter defines a small set of KPIs, each with a formula, a baseline, a target, and an owner, and designs the experiment that will test the most important assumption before launch.
@@ -1066,7 +1076,7 @@ The KPIs are organized in three layers: a few *company outcomes* that the board 
 | Driver | Add-on attach rate | Add-on subs ÷ eligible Premium subs | — | ≥11% of eligible (≈8% of all subs) | Billing, weekly | GM, Encore |
 | Driver | Add-on monthly churn | Add-on cancellations ÷ opening add-on subs | — | ≤1.0% | Billing, weekly | GM, Encore |
 | Driver | Perk redemption rate | Add-on members redeeming ≥1 perk in 90 days ÷ add-on members | — | ≥60% | Product analytics, weekly | Product |
-| Driver | Add-on contribution margin | (Add-on revenue − rights share − delivery) ÷ add-on revenue | — | ≥40% | Finance, monthly | Finance |
+| Driver | Share of add-on revenue kept | (Add-on revenue − rights share − delivery) ÷ add-on revenue | — | ≥40% | Finance, monthly | Finance |
 | Driver | Participating artists | Artists with ≥1 active perk | — | ≥5,000 | Partner portal, monthly | Music Partnerships |
 | Guardrail | Premium monthly churn | Premium cancellations ÷ opening subs | ~2.0% (benchmark) | No increase | Billing, weekly | Finance |
 | Guardrail | Price-fairness score | % of surveyed users agreeing "Spotify is fairly priced" | Set in Q4 2026 survey | No decline | Quarterly survey | Marketing |
@@ -1087,14 +1097,14 @@ The KPI dashboard should answer three questions on one screen: *Are we on plan? 
 3. **A guardrail strip** with green, amber, or red status (always with a label, never color alone) for churn, fairness, conversion, payouts, and ticket fairness.
 4. **Filters** for market, launch phase, and time period.
 
-## Predictive models that support the KPIs
+## Scores that support the KPIs
 
-Predictive modeling makes prediction cheap; the advantage goes to whoever decides best with the predictions (Agrawal et al., 2018). Two models would make the add-on more effective:
+Two simple scores, built as checklists of points, would make the add-on more effective:
 
-- **Superfan propensity score.** A classification model that estimates each Premium user's likelihood of buying the add-on, based on listening concentration (share of time on top artists), saves and shares, merchandise clicks, concert-page visits, and Wrapped engagement. It would target in-app offers to the users most likely to value them and avoid annoying everyone else.
-- **Churn-risk model.** A model that flags add-on members at risk of cancelling, for example those who have not redeemed a perk in 60 days, so the team can intervene with a relevant perk.
+- **Superfan score.** A points score that adds points for signs a Premium user may want the add-on: listening concentration (share of time on top artists), saves and shares, merchandise clicks, concert-page visits, and Wrapped engagement. It would target in-app offers to the users most likely to value them and avoid annoying everyone else.
+- **Churn-risk flag.** A simple rule that flags add-on members at risk of cancelling, for example those who have not redeemed a perk in 60 days, so the team can intervene with a relevant perk.
 
-Both models must be validated locally and monitored after launch. My Business Intelligence discussion of the Epic sepsis model showed how a model that performs well in development can fail quietly in practice; the same discipline applies here.
+Both scores must be checked against what members actually do after launch, market by market. My Business Intelligence discussion of the Epic sepsis model showed how a score that looks good in development can fail quietly in practice; the same discipline applies here.
 
 ## Pilot experiment design
 
@@ -1110,23 +1120,18 @@ The most important uncertainty is adoption (Chapter 8). It can be tested directl
 | **Primary outcome** | Attach rate within 60 days of first offer |
 | **Secondary outcomes** | Add-on churn at 90 days; base Premium churn (guardrail); perk redemption |
 | **Duration** | 12 weeks (Q3 2027) |
-| **Analysis** | Difference in proportions between cells with 95% confidence intervals; logistic regression of attach on price, bundle, plan type, and engagement; revenue per offered user to find the profit-maximizing price |
+| **Analysis** | Attach rate in each cell, compared side by side and with the control group; attach rate by plan type and engagement level in a pivot table; revenue per offered user to find the most profitable price |
 
-**Sample size.** To detect a difference between a 5% and a 6% attach rate with 80% power at a 5% significance level, the standard formula for comparing two proportions gives:
+**Sample size.** Each cell needs enough users that a one-point difference in attach rate, 5% against 6%, stands out from chance. A standard sample-size calculator for comparing two percentages gives about **8,200 users per cell**, or roughly 49,000 users across six cells plus a control group in each market. That is a tiny fraction of Spotify's US and UK Premium base, so the pilot can be run without any public announcement and with minimal risk to the brand.
 
-::: {.formula}
-n per cell = (1.96 + 0.84)² × [0.05 × 0.95 + 0.06 × 0.94] ÷ (0.06 − 0.05)² ≈ 8,150
-:::
-
-Rounding up, each cell needs about **8,200 users**, or roughly 49,000 users across six cells plus a control group in each market. That is a tiny fraction of Spotify's US and UK Premium base, so the pilot can be run without any public announcement and with minimal risk to the brand.
-
-**Decision rule.** Choose the price and bundle with the highest *contribution per offered user* (attach rate × price × contribution margin), provided the guardrail metrics show no statistically significant increase in base Premium churn. If no cell reaches the 2% break-even attach rate, do not proceed (gate G3).
+**Decision rule.** Choose the price and bundle with the highest *profit per offered user* (attach rate × price × share kept after rights holders and delivery), provided base Premium churn in the test cells is no higher than in the control group. If no cell reaches a 2% attach rate, about the level at which the add-on stops making money, do not proceed (gate G3).
 
 ## Data governance
 
 The add-on relies on behavioral data to identify fans, so it must meet a high standard of data protection. Following the NIST Cybersecurity Framework from my Business Intelligence coursework, the fan-identification data should be minimized (only the signals needed for scoring), access-controlled, and explained to users in plain language, with the option to opt out of fan-scoring entirely. In the EU and UK, the scoring must have a lawful basis under the GDPR. Transparent data use is not only a legal requirement; for a product whose promise is closeness and trust, it is part of the value.
 
 \newpage
+
 # Stakeholders, Ethics, and Sustainability
 
 Carroll and Brown (2023) describe the stakeholder approach as a shift from asking "what do our shareholders want?" to asking "who is affected by our decisions, and what do we owe them?" A platform like Spotify has an unusually wide set of stakeholders, and the success of the recommendation depends on several of them actively supporting it.
@@ -1167,6 +1172,7 @@ The ethical comparison reinforces the financial one. Repeated price increases fa
 Streaming's environmental footprint comes mainly from data centers and devices. The add-on adds little to it, but physical perks such as vinyl and merchandise have a material footprint and should prioritize made-to-order production. On governance, the co-CEO structure and the founder's continuing role as Executive Chairman make it important that the add-on has a single accountable owner, published stage-gate criteria, and regular reporting to the board, so that success or failure is visible and decisions are not delayed.
 
 \newpage
+
 # Conclusion and Reflection
 
 ## Answer to the key question
@@ -1175,28 +1181,27 @@ The question was which growth lever Spotify should lead with in 2027–2031 to g
 
 The case rests on five findings:
 
-1. **The old levers are fading.** Sixty percent of the 2023–2025 margin improvement came from cost cuts that cannot be repeated, and Spotify is now the most expensive major music service in the US.
+1. **The old levers are fading.** Sixty percent of the 2023–2025 margin improvement came from cost cuts that cannot be repeated, and Spotify now shares the highest price among major US music services.
 2. **Superfans are a large, under-served segment.** About one in five listeners are superfans who already spend heavily on music outside Spotify, and Spotify is the only company that can identify them at scale.
-3. **The financial value is comparable to price increases, with more upside.** The add-on's simulated mean NPV (€1.50 billion) matches the price-led option's (€1.47 billion); it overtakes in annual profit by 2030 and is worth about €2 billion more once value after 2031 is included.
+3. **The financial value is comparable to price increases, with more upside.** Over 2027–2031 the add-on adds €3.2 billion of operating profit against €3.3 billion for price increases; it earns more every year from 2030, is still growing in 2031, and has the larger good case (€7.0 billion against €5.0 billion).
 4. **It is the only option that builds a lasting advantage.** It turns Spotify's one resource that passes the VRIO test, knowledge of listeners, into revenue, and it makes labels and artists partners rather than opponents.
-5. **The main risks can be tested cheaply.** Licensing and adoption are resolved at the first and third stage gates, before most of the investment is made, and the add-on breaks even at just 18% of planned adoption.
+5. **The main risks can be tested cheaply.** Licensing and adoption are resolved at the first and third stage gates, before most of the investment is made, and the add-on still makes money over five years at a fifth of planned adoption.
 
 ## Limitations
 
-This analysis has the limitations of any outside-in study. Spotify's actual churn, elasticity, royalty rates, and margin by market are not public, so the model relies on benchmarks and stated assumptions. The superfan adoption path is projected from Tencent Music and industry surveys, not from Spotify customers. The weights in the decision matrix reflect my judgment. To limit these weaknesses, every assumption is listed in Appendix B and tested with sensitivity analysis, the decision matrix is tested under reweighting, and the recommendation includes an experiment designed to replace the most important assumption with real evidence before money is committed.
+This analysis has the limitations of any outside-in study. Spotify's actual churn, price sensitivity, royalty rates, and margin by market are not public, so the model relies on benchmarks and stated assumptions. The superfan adoption path is projected from Tencent Music and industry surveys, not from Spotify customers. The weights in the decision matrix reflect my judgment. To limit these weaknesses, every assumption is listed in Appendix B and tested with bad and good cases and one-at-a-time what-ifs, the decision matrix is tested under reweighting, and the recommendation includes an experiment designed to replace the most important assumption with real evidence before money is committed.
 
 ## What this project taught me
 
-When I started the MBA, I thought of the courses as separate subjects. This project showed me that they are different lenses on the same decision. Managerial Accounting told me *how much room for error* Spotify had. Economics explained *why* labels hold so much power and *how* to price for customers who value the same product differently. Finance told me *what the market already expects*. Marketing told me *who* the customer really is. Analytics showed me *how confident* I could be. Consulting, risk management, and sustainability showed me that a correct answer is worthless unless the people who must implement it, and the people affected by it, can trust it.
+When I started the MBA, I thought of the courses as separate subjects. This project showed me that they are different lenses on the same decision. Managerial Accounting told me *how much room for error* Spotify had. Economics explained *why* labels hold so much power and *how* to price for customers who value the same product differently. Finance told me *how much each option adds, and when*. Marketing told me *who* the customer really is. Analytics showed me *how confident* I could be. Consulting, risk management, and sustainability showed me that a correct answer is worthless unless the people who must implement it, and the people affected by it, can trust it.
 
 The most important lesson was about honesty with data. The price-led option won the first spreadsheet I built. If I had stopped there, I would have recommended it. It was only by adding uncertainty, looking past the five-year horizon, and asking what each option did to customers and artists that the better answer appeared. I also learned to keep facts and assumptions visibly apart. Readers trust an analysis more when they can see exactly where the judgment calls are.
 
 Finally, this project brought together two parts of my own life. As a musician, I know that the most valuable relationship in music is between an artist and the people who love their work. As an MBA student, I can now see how a business can be designed to strengthen that relationship rather than flatten it into a single monthly price. That is the kind of problem I want to work on in my career: decisions where good analysis serves both the business and the people who make the music.
 
 \newpage
-# References {.unnumbered}
 
-Agrawal, A., Gans, J., & Goldfarb, A. (2018). *Prediction machines: The simple economics of artificial intelligence*. Harvard Business Review Press.
+# References {.unnumbered}
 
 Aguiar, L., Reimers, I., & Waldfogel, J. (2024). Platforms and the transformation of the content industries. *Journal of Economics & Management Strategy, 33*(2), 317–326. https://doi.org/10.1111/jems.12519
 
@@ -1223,8 +1228,6 @@ Edwards, P. J., Vaz Serra, P., & Edwards, M. (2024). *Managing project risks* (2
 eMarketer. (2026). *Spotify's Q1 results overshadowed by ad struggles and weak guidance.* https://www.emarketer.com/content/spotify-s-q1-results-overshadowed-by-ad-struggles-weak-guidance
 
 Froeb, L. (2023). *Managerial economics: A problem solving approach* (6th ed.). Cengage Learning.
-
-Gupta, S., Lehmann, D. R., & Stuart, J. A. (2004). Valuing customers. *Journal of Marketing Research, 41*(1), 7–18. https://doi.org/10.1509/jmkr.41.1.7.25084
 
 Hracs, B. J., & Webster, J. (2021). From selling songs to engineering experiences: Exploring the competitive strategies of music streaming platforms. *Journal of Cultural Economy, 14*(2), 240–257. https://doi.org/10.1080/17530350.2020.1819374
 
@@ -1260,8 +1263,6 @@ Rogers, E. M. (2003). *Diffusion of innovations* (5th ed.). Free Press.
 
 RouteNote. (2026). *Is Spotify's super premium tier still coming?* https://routenote.com/blog/is-spotifys-super-premium-tier-still-coming/
 
-Simply Wall St. (2026). *Spotify Technology (NYSE:SPOT).* https://simplywall.st/stocks/us/media/nyse-spot/spotify-technology
-
 SoundGuys. (2026). *Spotify confirms US subscription price hike.* https://www.soundguys.com/spotify-confirms-us-subscription-price-hike-151412/
 
 Spotify. (2025). *Daniel Ek to become Executive Chairman* [Press release]. https://newsroom.spotify.com/2025-09-30/spotify-announcement-daniel-ek-executive-chairman/
@@ -1282,6 +1283,7 @@ Variety. (2025). *Spotify partners with Sony, Universal, Warner and more to deve
 
 # Appendix: Assumptions and Reproducibility {.unnumbered}
 
-All assumptions are listed with their values in `analysis/model.py` (the `ASSUMPTIONS` dictionary) and summarized in Tables 7.1 and 7.3–7.6. Monte Carlo ranges: Option A elasticities triangular(−0.6, −0.25, −0.1) and (−1.4, −0.5, −0.2), variable cost (62%, 65%, 72%); Option B attach-rate scale (0.35, 1.0, 1.5), price (€3.99, €4.99, €5.99), variable cost (55%, 60%, 72%), fixed-cost multiplier (0.8, 1.0, 1.6); Option C extra growth (0, 6%, 10%), variable cost (65%, 70%, 78%), fixed cost (€120M, €150M, €200M); Option D revenue (€150M, €250M, €350M), growth (20%, 40%, 60%), variable cost (45%, 50%, 60%), fixed cost (€180M, €220M, €280M). Random seed 2026.
+All assumptions are listed with their values in the Excel workbook (`model/Spotify_options_model.xlsx`, Inputs sheet) and in `analysis/model.py`, and summarized in Tables 7.1 and 7.3–7.6. Bad / expected / good values: Option A subscribers who leave after the first increase 4.8% / 2% / 0.8% and after the second 11.2% / 4% / 1.6%, share of extra revenue paid out 72% / 65% / 62%; Option B adoption 35% / 100% / 150% of plan, price €3.99 / €4.99 / €5.99, rights-holder and delivery share 72% / 60% / 55%, fixed cost 160% / 100% / 80% of plan; Option C extra ad growth 0 / 6 / 10 points a year, share paid out 78% / 70% / 65%, annual investment €200M / €150M / €120M; Option D 2027 revenue €150M / €250M / €350M, growth 20% / 40% / 60%, share paid out 60% / 50% / 45%, fixed cost €280M / €220M / €180M.
 
-To reproduce every number and figure: `pip install -r requirements.txt`, then `python analysis/model.py` and `python analysis/charts.py`.
+To reproduce every number: open the workbook in Excel or Google Sheets, or run `python analysis/model.py` and `python analysis/charts.py` after `pip install -r requirements.txt`.
+

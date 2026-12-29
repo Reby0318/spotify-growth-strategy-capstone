@@ -13,7 +13,7 @@ The process follows the ISO 31000 cycle used in my coursework: establish context
 | ID | Risk (cause → event → consequence) | L | I | Score | Response | Owner | Residual |
 |---|---|---|---|---|---|---|---|
 | R1 | Labels seek a larger share → licensing delayed → launch slips and costs rise | 4 | 5 | **20** | *Mitigate:* open talks in Q4 2026; offer ~50% revenue share; sign Merlin and one major first to create momentum | Music Partnerships | 12 |
-| R2 | Perks seen as weak → attach rate below 2% → NPV turns negative | 3 | 5 | **15** | *Mitigate:* conjoint research; real-world perks (tickets) at launch; pilot gate G3 | GM, Encore | 8 |
+| R2 | Perks seen as weak → attach rate below 2% → five-year profit turns negative | 3 | 5 | **15** | *Mitigate:* conjoint research; real-world perks (tickets) at launch; pilot gate G3 | GM, Encore | 8 |
 | R3 | Bundle appears to remove Premium features → backlash and churn | 3 | 4 | **12** | *Avoid:* design rule 1 (nothing taken away); public feature guarantee | Product | 4 |
 | R4 | AI remix tools used without consent → artist backlash, legal claims | 3 | 4 | **12** | *Avoid/mitigate:* artist opt-in only; licensed models from the Oct 2025 partnership; takedown process | Legal & Trust | 6 |
 | R5 | Apple or YouTube launch cheaper superfan perks → slower adoption | 4 | 3 | **12** | *Mitigate:* exclusive artist launch partners; speed to market; data-based fan verification rivals lack | GM, Encore | 8 |

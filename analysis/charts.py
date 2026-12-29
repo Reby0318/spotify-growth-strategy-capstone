@@ -36,7 +36,7 @@ plt.rcParams.update({
     "savefig.dpi": 200, "text.parse_math": False, "savefig.bbox": "tight", "lines.linewidth": 2,
 })
 
-R, MC_RAW = M.run()
+R = M.run()
 H = R["history"]
 SEG = [h for h in H if "mau" in h]
 
@@ -49,7 +49,9 @@ def save(fig, name, source):
 
 
 def eur(v):
-    return f"€{v/1000:.1f}B" if abs(v) >= 1000 else f"€{v:,.0f}M"
+    sign = "−" if v < 0 else ""
+    v = abs(v)
+    return sign + (f"€{v/1000:.1f}B" if v >= 1000 else f"€{v:,.0f}M")
 
 
 # 1 Revenue and operating income (small multiples, shared x)
@@ -208,30 +210,22 @@ def fig09():
 
 
 def fig10():
-    c = R["cvp_2025"]
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    cmr = c["cm_ratio"] / 100
-    xs = [0, 20000]
-    ax.plot(xs, [x / 1000 for x in xs], color=BLUE, label="Revenue")
-    ax.plot(xs, [(c["fixed"] + x * (1 - cmr)) / 1000 for x in xs], color=ORANGE, label="Total cost")
-    ax.axhline(c["fixed"] / 1000, color=MUTED, lw=1, ls="--")
-    ax.text(400, c["fixed"] / 1000 + 0.35, f"Fixed operating costs €{c['fixed']/1000:.1f}B", fontsize=8.5, color=INK2)
-    be = c["breakeven"]
-    ax.plot(be, be / 1000, "o", color=INK, ms=6)
-    ax.annotate(f"Break-even revenue €{be/1000:.1f}B", xy=(be, be / 1000), xytext=(2500, 13.5),
-                fontsize=9, arrowprops=dict(arrowstyle="-", color=MUTED))
-    ax.axvline(c["revenue"], color=AQUA, lw=1.5)
-    ax.text(c["revenue"] - 300, 1.0, f"2025 revenue €{c['revenue']/1000:.1f}B\nMargin of safety {c['mos_pct']:.0f}%",
-            fontsize=8.5, ha="right")
-    ax.set_xlim(0, 20000)
-    ax.set_ylim(0, 20)
-    ax.set_xticks(range(0, 20001, 5000))
-    ax.set_xticklabels([f"€{x//1000}B" for x in range(0, 20001, 5000)])
-    ax.set_xlabel("Revenue")
-    ax.set_ylabel("€ billions")
-    ax.legend(loc="upper left")
-    ax.set_title("Cost-volume-profit, 2025")
-    save(fig, "fig10_cvp_2025.png", "Spotify 2025 Form 20-F; author's CVP model (cost of revenue variable, opex fixed).")
+    c = R["cost_split_2025"]
+    parts = [("Cost of revenue (mostly royalties)", c["cost_of_revenue_pct"], MUTED),
+             ("Research and development", c["rnd_pct"], BLUE), ("Sales and marketing", c["sales_marketing_pct"], AQUA),
+             ("General and admin", c["gna_pct"], YELLOW), ("Operating profit", c["operating_income_pct"], ORANGE)]
+    fig, ax = plt.subplots(figsize=(7.5, 3.0))
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID)
+    for i, (label, v, col) in enumerate(parts[::-1]):
+        ax.barh(i, v, color=col, height=0.6)
+        ax.text(v + 1, i, f"{v:.0f} cents", va="center", fontsize=9)
+    ax.set_yticks(range(len(parts)))
+    ax.set_yticklabels([p[0] for p in parts[::-1]], fontsize=9)
+    ax.set_xlim(0, 80)
+    ax.set_xlabel("Cents of each euro of revenue")
+    ax.set_title("Where each euro of revenue went in 2025")
+    save(fig, "fig10_cost_split_2025.png", "Spotify 2025 Form 20-F; author's calculations.")
 
 
 def fig11():
@@ -311,36 +305,37 @@ def fig14():
 
 
 def fig15():
-    s, f = R["clv_standard"], R["clv_superfan"]
+    v = R["subscriber_value"]
+    s, f = v["standard"], v["with_addon"]
     fig, ax = plt.subplots(figsize=(7.5, 3.4))
-    ax.bar([0, 1], [s["clv"], f["clv"]], color=[BLUE, ORANGE], width=0.5)
-    ax.text(0, s["clv"] + 4, f"€{s['clv']:.0f}", ha="center", fontsize=10, fontweight="bold")
-    ax.text(1, f["clv"] + 4, f"€{f['clv']:.0f}", ha="center", fontsize=10, fontweight="bold")
+    ax.bar([0, 1], [s["three_year_gross_profit"], f["three_year_gross_profit"]], color=[BLUE, ORANGE], width=0.5)
+    for i, d in enumerate([s, f]):
+        ax.text(i, d["three_year_gross_profit"] + 3, f"€{d['three_year_gross_profit']:.0f}", ha="center", fontsize=10, fontweight="bold")
     ax.set_xticks([0, 1])
-    ax.set_xticklabels(["Standard Premium\n€4.63/mo, 2.0% monthly churn",
-                        "Premium + superfan add-on\n€9.62/mo, 1.0% monthly churn"])
-    ax.set_ylim(0, 215)
-    ax.set_ylabel("Customer lifetime value (€ gross profit)")
-    ax.set_title(f"A superfan is worth about {f['clv']/s['clv']:.1f}× a standard subscriber")
-    save(fig, "fig15_clv.png", "Author's CLV model; ARPU and margin from Spotify filings, churn from Antenna; 9.5% discount rate.")
+    ax.set_xticklabels([f"Standard Premium\n€{s['yearly_gross_profit']:.0f} gross profit a year, {100 - s['still_subscribed_after_1yr_pct']:.0f}% leave a year",
+                        f"Premium + superfan add-on\n€{f['yearly_gross_profit']:.0f} gross profit a year, {100 - f['still_subscribed_after_1yr_pct']:.0f}% leave a year"])
+    ax.set_ylim(0, 135)
+    ax.set_ylabel("Gross profit over three years (€)")
+    ax.set_title(f"Over three years, an add-on subscriber brings about {f['three_year_gross_profit']/s['three_year_gross_profit']:.1f}× the gross profit")
+    save(fig, "fig15_subscriber_value.png", "Author's calculations; ARPU and margin from Spotify filings, cancellation rate from Antenna.")
 
 
 def fig16():
     keys = list(M.OPTIONS)
-    fig, ax = plt.subplots(figsize=(7.5, 3.8))
+    fig, ax = plt.subplots(figsize=(8, 3.8))
     ax.axhline(0, color=INK2, lw=0.8)
     for i, k in enumerate(keys):
-        st = R["mc"][k]
-        ax.plot([i, i], [st["p5"], st["p95"]], color=MUTED, lw=6, solid_capstyle="round", alpha=0.5)
-        ax.plot(i, st["mean"], "o", color=SERIES[i], ms=11)
-        ax.text(i + 0.12, st["mean"], f"mean €{st['mean']/1000:.2f}B\n{st['prob_positive']:.0f}% chance > 0",
-                fontsize=8, va="center")
+        sc = R["scenarios"][k]
+        ax.plot([i, i], [sc["bad"], sc["good"]], color=MUTED, lw=6, solid_capstyle="round", alpha=0.5)
+        ax.plot(i, sc["expected"], "o", color=SERIES[i], ms=11)
+        ax.text(i + 0.1, sc["expected"], f"expected {eur(sc['expected'])}\nbad {eur(sc['bad'])}\ngood {eur(sc['good'])}",
+                fontsize=7.5, va="center")
     ax.set_xticks(range(len(keys)))
     ax.set_xticklabels([M.OPTIONS[k][0] for k in keys])
     ax.set_xlim(-0.4, 3.9)
-    ax.set_ylabel("NPV of incremental after-tax\noperating income, € millions")
-    ax.set_title("Monte Carlo NPV, 2027–2031 (dot = mean, bar = 5th–95th percentile)")
-    save(fig, "fig16_option_npv.png", "Author's decision model, 10,000 simulations per option.")
+    ax.set_ylabel("Extra operating profit,\n2027–2031 total, € millions")
+    ax.set_title("Five-year extra profit (dot = expected, bar = bad case to good case)")
+    save(fig, "fig16_option_scenarios.png", "Author's decision model; inputs for each case in Appendix B.")
 
 
 def fig17():
@@ -359,40 +354,40 @@ def fig17():
 
 
 def fig18():
-    fig, axes = plt.subplots(2, 2, figsize=(8, 5), sharex=True)
-    lo = min(min(v) for v in MC_RAW.values())
-    hi = max(max(v) for v in MC_RAW.values())
-    bins = [lo + (hi - lo) * i / 50 for i in range(51)]
-    for i, (k, ax) in enumerate(zip(M.OPTIONS, axes.flat)):
-        ax.hist(MC_RAW[k], bins=bins, color=SERIES[i], edgecolor="white", linewidth=0.5)
-        ax.axvline(0, color=INK2, lw=0.8)
-        ax.set_title(M.OPTIONS[k][0], fontsize=10)
-        ax.set_yticks([])
-        ax.grid(False)
-    for ax in axes[1]:
-        ax.set_xlabel("NPV, € millions")
-    fig.suptitle("Distribution of 10,000 simulated NPVs per option", x=0.02, ha="left", fontweight="bold")
-    fig.tight_layout()
-    save(fig, "fig18_monte_carlo.png", "Author's decision model; triangular distributions in Appendix B.")
+    wc = R["weight_check"]
+    keys = list(M.OPTIONS)
+    names = list(wc)
+    fig, ax = plt.subplots(figsize=(7.5, 3.8))
+    w = 0.2
+    for j, k in enumerate(keys):
+        ys = [wc[n]["totals"][k] for n in names]
+        ax.bar([i + (j - 1.5) * w for i in range(len(names))], ys, width=w, color=SERIES[j], label=M.OPTIONS[k][0])
+    ax.set_xticks(range(len(names)))
+    ax.set_xticklabels(names, fontsize=8.5)
+    ax.set_ylim(0, 5.5)
+    ax.set_ylabel("Weighted score (out of 5)")
+    ax.legend(ncol=4, fontsize=8, loc="upper left")
+    ax.set_title("The add-on ranks first unless money is the only thing that counts")
+    save(fig, "fig18_weight_check.png", "Author's decision matrix (Table 9.1) under four sets of weights.")
 
 
 def fig19():
-    base, rows = R["tornado_base"], R["tornado"]
+    base, rows = R["what_if_base"], R["what_if"]
     fig, ax = plt.subplots(figsize=(7.5, 3.6))
     ax.grid(axis="x", color=GRID)
     ax.grid(axis="y", visible=False)
     for i, r in enumerate(rows[::-1]):
         ax.barh(i, r["low"] - base, left=base, color=ORANGE, height=0.5)
         ax.barh(i, r["high"] - base, left=base, color=BLUE, height=0.5)
-        ax.text(min(r["low"], r["high"]) - 40, i, f"€{min(r['low'], r['high']):,.0f}M", ha="right", va="center", fontsize=8)
-        ax.text(max(r["low"], r["high"]) + 40, i, f"€{max(r['low'], r['high']):,.0f}M", ha="left", va="center", fontsize=8)
+        ax.text(min(r["low"], r["high"]) - 60, i, f"€{min(r['low'], r['high']):,.0f}M", ha="right", va="center", fontsize=8)
+        ax.text(max(r["low"], r["high"]) + 60, i, f"€{max(r['low'], r['high']):,.0f}M", ha="left", va="center", fontsize=8)
     ax.axvline(base, color=INK, lw=1)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r["label"] for r in rows[::-1]], fontsize=8.5)
-    ax.set_xlim(0, 3400)
-    ax.set_xlabel("NPV, € millions (orange = downside case, blue = upside case)")
-    ax.set_title(f"What moves the superfan add-on's value (base NPV €{base:,.0f}M)")
-    save(fig, "fig19_tornado.png", "Author's decision model.")
+    ax.set_xlim(0, 6200)
+    ax.set_xlabel("Five-year extra profit, € millions (orange = bad value, blue = good value)")
+    ax.set_title(f"What if one input changes? Superfan add-on (expected €{base:,.0f}M)")
+    save(fig, "fig19_what_if.png", "Author's decision model; one input changed at a time.")
 
 
 def fig20():
@@ -424,7 +419,7 @@ def fig20():
     ax.set_xlim(0, x0 + cw * 4 + 0.1)
     ax.set_ylim(-rh - 0.1, len(crit) * rh + 0.5)
     ax.set_title("Weighted decision matrix (1 = poor, 5 = strong)")
-    save(fig, "fig20_decision_matrix.png", "Author's scoring; financial score scaled from Monte Carlo mean NPV.")
+    save(fig, "fig20_decision_matrix.png", "Author's scoring; financial score scaled from expected five-year profit.")
 
 
 def fig21():
@@ -444,30 +439,6 @@ def fig21():
     save(fig, "fig21_plan_paths.png", "Author's decision model.")
 
 
-def fig22():
-    g = R["dcf_grid"]
-    fig, ax = plt.subplots(figsize=(7, 3.8))
-    ax.axis("off")
-    ramp = ["#f0efec", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf"]
-    vals = [v for row in g["grid"] for v in row]
-    lo, hi = min(vals), max(vals)
-    for j, gg in enumerate(g["gs"]):
-        ax.text(1.6 + j, 5.6, f"g = {gg*100:.1f}%", ha="center", fontsize=9, fontweight="bold")
-    for i, w in enumerate(g["waccs"]):
-        ax.text(0.9, 4.5 - i, f"WACC {w*100:.1f}%", ha="right", va="center", fontsize=9, fontweight="bold")
-        for j, gg in enumerate(g["gs"]):
-            v = g["grid"][i][j]
-            idx = int((v - lo) / (hi - lo + 1e-9) * (len(ramp) - 1))
-            ax.add_patch(Rectangle((1.1 + j, 4.05 - i), 0.96, 0.9, color=ramp[idx]))
-            ax.text(1.6 + j, 4.5 - i, f"${v:.0f}B", ha="center", va="center", fontsize=9,
-                    color="white" if idx >= 4 else INK,
-                    fontweight="bold" if (abs(w - 0.095) < 1e-9 and abs(gg - 0.03) < 1e-9) else "normal")
-    ax.set_xlim(-0.6, 6.2)
-    ax.set_ylim(-0.2, 6)
-    ax.set_title(f"DCF equity value, US$ billions (market cap Sep 2026: ${D.MARKET['market_cap_usd_bn']:.0f}B)")
-    save(fig, "fig22_dcf_sensitivity.png", "Author's DCF; LTM FCF €3.3B, net cash €9.4B, EUR/USD 1.15.")
-
-
 RISKS = [
     ("R1", "Label terms delay or block launch", 4, 5),
     ("R2", "Attach rate below 2% of eligible subs", 3, 5),
@@ -481,6 +452,7 @@ RISKS = [
     ("R10", "Delivery cost overrun (hi-fi, AI compute)", 2, 2),
     ("R11", "FX / macro squeeze on willingness to pay", 3, 2),
 ]
+
 
 
 def fig23():
@@ -550,7 +522,7 @@ def fig25():
         ax.text(r["year"], r["attached"] + 1, f"{r['attached']:.0f}M\n({share:.1f}% of subs)", ha="center", fontsize=8)
     ax.set_ylim(0, 65)
     ax.set_ylabel("Add-on subscribers, millions")
-    ax.set_title("Superfan add-on adoption path (Tencent Music's SVIP reached ~16% in 3 years)")
+    ax.set_title("Superfan add-on adoption path (Tencent Music's SVIP: ~16% of paying users, end-2025)")
     save(fig, "fig25_superfan_adoption.png", "Author's model; TME SVIP benchmark from Tencent Music results.")
 
 
@@ -578,6 +550,6 @@ def fig26():
 
 if __name__ == "__main__":
     for f in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10, fig11, fig12, fig13,
-              fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21, fig22, fig23, fig24, fig25, fig26):
+              fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21, fig23, fig24, fig25, fig26):
         f()
     print("figures:", len([n for n in os.listdir(FIG) if n.endswith('.png')]))
