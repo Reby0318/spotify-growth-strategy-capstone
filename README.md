@@ -4,6 +4,8 @@
 
 MBA integrative capstone by **Ting-Yun (Rebecca) Wu**, University of the Cumberlands (October 2026).
 
+**Update, December 2026:** a check against public sources found a few facts the market overtook or the report got wrong (US prices, Reserved, Spotify's add-ons). They are listed, with sources, in [CORRECTIONS.md](CORRECTIONS.md). The submitted report is unchanged.
+
 **Question:** Which growth lever should Spotify lead with in 2027–2031 to grow profit without eroding listener trust or artist relationships?
 
 **Answer:** Launch an optional superfan add-on ("Spotify Encore," ~US$5.99/mo), keep base price rises at inflation, and fix ads within the existing budget.
